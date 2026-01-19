@@ -1,140 +1,275 @@
-'use client';
+"use client";
 
-import { siteContent, themeConfig } from '@/config';
-import { Card } from '@/components/ui/Card';
-import { Container } from '@/components/ui/Container';
-import { motion } from 'framer-motion';
-import { Calculator, Settings, Briefcase, Target } from 'lucide-react';
+import { useState, useRef, useEffect } from "react";
+import { siteContent, themeConfig } from "@/config";
+import { Container } from "@/components/ui/Container";
+import { motion, AnimatePresence } from "framer-motion";
+import { Check, Users, Building2, TrendingUp } from "lucide-react";
+import gsap from "gsap";
 
-const iconMap = {
-  'calculator': Calculator,
-  'settings': Settings,
-  'briefcase': Briefcase,
-  'target': Target
-};
+const roleIcons = [Building2, Users, TrendingUp];
 
-export const Benefits = () => {
+export const BenefitsSection = () => {
   const { benefits } = siteContent;
+  const [activeTab, setActiveTab] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const benefitsListRef = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    // Animate benefits list items when tab changes
+    benefitsListRef.current = benefitsListRef.current.slice(0, benefits.targetRoles[activeTab].benefits.length);
+
+    benefitsListRef.current.forEach((item, index) => {
+      if (!item) return;
+
+      gsap.from(item, {
+        opacity: 0,
+        x: -20,
+        duration: 0.5,
+        delay: index * 0.08,
+        ease: "power3.out",
+      });
+    });
+  }, [activeTab, benefits.targetRoles]);
 
   return (
     <section
       id="beneficios"
       style={{
+        position: "relative",
+        overflow: "hidden",
         backgroundColor: themeConfig.colors.background.light,
-        paddingTop: themeConfig.spacing['4xl'],
-        paddingBottom: themeConfig.spacing['4xl']
-      }}
-    >
-      <Container>
+      }}>
+      {/* Background */}
+      <div
+        className="gradient-mesh"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          opacity: 0.3,
+        }}
+      />
+
+      <Container
+        style={{
+          position: "relative",
+          zIndex: 1,
+          paddingTop: themeConfig.spacing["4xl"],
+          paddingBottom: themeConfig.spacing["4xl"],
+        }}>
         {/* Header */}
-        <div className="text-center" style={{ marginBottom: themeConfig.spacing['3xl'] }}>
-          <h2
+        <div
+          className="text-center"
+          style={{
+            marginBottom: themeConfig.spacing["4xl"],
+            maxWidth: "800px",
+            marginLeft: "auto",
+            marginRight: "auto",
+          }}>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
             style={{
               color: themeConfig.colors.primary.main,
-              fontSize: themeConfig.typography.sizes['5xl'],
+              fontSize: "clamp(1.5rem, 3.5vw, 2.25rem)",
               fontFamily: themeConfig.typography.fonts.display,
               fontWeight: themeConfig.typography.weights.bold,
-              marginBottom: themeConfig.spacing.lg
-            }}
-            className="text-3xl md:text-4xl lg:text-5xl"
-          >
+              marginBottom: themeConfig.spacing.lg,
+              lineHeight: themeConfig.typography.lineHeights.tight,
+            }}>
             {benefits.sectionTitle}
-          </h2>
+          </motion.h2>
 
-          <p
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             style={{
               color: themeConfig.colors.text.primary,
-              fontSize: themeConfig.typography.sizes.xl,
+              fontSize: themeConfig.typography.sizes.lg,
               fontFamily: themeConfig.typography.fonts.body,
               lineHeight: themeConfig.typography.lineHeights.relaxed,
-              maxWidth: '800px',
-              marginLeft: 'auto',
-              marginRight: 'auto'
-            }}
-            className="text-lg md:text-xl"
-          >
+              opacity: 0.9,
+            }}>
             {benefits.sectionSubtitle}
-          </p>
+          </motion.p>
         </div>
 
-        {/* Target Roles Grid */}
-        <div className="grid md:grid-cols-2 gap-8">
-          {benefits.targetRoles.map((role, index) => {
-            const IconComponent = iconMap[role.icon as keyof typeof iconMap];
+        {/* Content Layout */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: themeConfig.spacing.xl,
+            maxWidth: "900px",
+            marginLeft: "auto",
+            marginRight: "auto",
+          }}>
+          {/* Tab Buttons */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: themeConfig.spacing.md,
+            }}>
+            {benefits.targetRoles.map((targetRole, index) => {
+              const Icon = roleIcons[index] || Users;
+              const isActive = activeTab === index;
 
-            return (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <Card hover className="h-full">
-                  <div className="flex items-start gap-4" style={{ marginBottom: themeConfig.spacing.md }}>
-                    <IconComponent
-                      size={40}
-                      color={themeConfig.colors.secondary.orange}
-                      strokeWidth={1.5}
-                    />
-                    <div>
-                      <h3
-                        style={{
-                          color: themeConfig.colors.primary.main,
-                          fontSize: themeConfig.typography.sizes['2xl'],
-                          fontFamily: themeConfig.typography.fonts.display,
-                          fontWeight: themeConfig.typography.weights.bold,
-                          marginBottom: themeConfig.spacing.xs
-                        }}
-                        className="text-xl md:text-2xl"
-                      >
-                        {role.role}
-                      </h3>
-                      <p
-                        style={{
-                          color: themeConfig.colors.text.secondary,
-                          fontSize: themeConfig.typography.sizes.sm,
-                          fontFamily: themeConfig.typography.fonts.body,
-                          fontWeight: themeConfig.typography.weights.medium
-                        }}
-                      >
-                        {role.focus}
-                      </p>
+              return (
+                <motion.button
+                  key={index}
+                  onClick={() => setActiveTab(index)}
+                  whileHover={{ scale: 1.03 }}
+                  whileTap={{ scale: 0.97 }}
+                  className={isActive ? "glass" : "glass-light"}
+                  style={{
+                    padding: themeConfig.spacing.lg,
+                    borderRadius: themeConfig.borderRadius.lg,
+                    border: `2px solid ${isActive ? themeConfig.colors.secondary.green : "transparent"}`,
+                    cursor: "pointer",
+                    transition: themeConfig.transitions.smooth,
+                    position: "relative",
+                  }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      gap: themeConfig.spacing.xs,
+                    }}>
+                    <div
+                      style={{
+                        width: "48px",
+                        height: "48px",
+                        borderRadius: themeConfig.borderRadius.md,
+                        background: isActive
+                          ? `${themeConfig.colors.secondary.orange}20`
+                          : `${themeConfig.colors.primary.main}10`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}>
+                      <Icon
+                        size={24}
+                        color={isActive ? themeConfig.colors.secondary.orange : themeConfig.colors.primary.main}
+                        strokeWidth={2}
+                      />
                     </div>
+
+                    <span
+                      style={{
+                        color: themeConfig.colors.primary.main,
+                        fontSize: themeConfig.typography.sizes.sm,
+                        fontFamily: themeConfig.typography.fonts.display,
+                        fontWeight: themeConfig.typography.weights.bold,
+                        textAlign: "center",
+                      }}>
+                      {targetRole.role}
+                    </span>
                   </div>
 
-                  <ul style={{ listStyleType: 'none', padding: 0 }}>
-                    {role.benefits.map((benefit, idx) => (
-                      <li
-                        key={idx}
-                        style={{
-                          color: themeConfig.colors.text.primary,
-                          fontSize: themeConfig.typography.sizes.base,
-                          fontFamily: themeConfig.typography.fonts.body,
-                          lineHeight: themeConfig.typography.lineHeights.relaxed,
-                          marginBottom: themeConfig.spacing.sm,
-                          paddingLeft: themeConfig.spacing.md,
-                          position: 'relative'
-                        }}
-                      >
-                        <span
-                          style={{
-                            position: 'absolute',
-                            left: 0,
-                            color: themeConfig.colors.secondary.orange,
-                            fontWeight: themeConfig.typography.weights.bold
-                          }}
-                        >
-                          •
-                        </span>
-                        {benefit}
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
-              </motion.div>
-            );
-          })}
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeBenefit"
+                      style={{
+                        position: "absolute",
+                        bottom: 0,
+                        left: "50%",
+                        transform: "translateX(-50%)",
+                        width: "60%",
+                        height: "3px",
+                        background: themeConfig.colors.secondary.orange,
+                        borderRadius: "2px 2px 0 0",
+                      }}
+                    />
+                  )}
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {/* Tab Content */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4 }}
+              className="glass-light"
+              style={{
+                padding: themeConfig.spacing["2xl"],
+                borderRadius: themeConfig.borderRadius.xl,
+              }}>
+              {/* Focus */}
+              <p
+                style={{
+                  color: themeConfig.colors.text.secondary,
+                  fontSize: themeConfig.typography.sizes.lg,
+                  fontFamily: themeConfig.typography.fonts.body,
+                  marginBottom: themeConfig.spacing.xl,
+                  lineHeight: themeConfig.typography.lineHeights.relaxed,
+                  fontStyle: "italic",
+                }}>
+                {benefits.targetRoles[activeTab].focus}
+              </p>
+
+              {/* Benefits List */}
+              <ul
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: themeConfig.spacing.md,
+                  listStyle: "none",
+                  padding: 0,
+                  margin: 0,
+                }}>
+                {benefits.targetRoles[activeTab].benefits.map((benefit, idx) => (
+                  <li
+                    key={idx}
+                    ref={(el) => {
+                      benefitsListRef.current[idx] = el;
+                    }}
+                    style={{
+                      display: "flex",
+                      gap: themeConfig.spacing.sm,
+                      alignItems: "flex-start",
+                    }}>
+                    <div
+                      style={{
+                        minWidth: "24px",
+                        height: "24px",
+                        borderRadius: "50%",
+                        background: `${themeConfig.colors.secondary.orange}20`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        marginTop: "2px",
+                      }}>
+                      <Check size={14} color={themeConfig.colors.secondary.orange} strokeWidth={3} />
+                    </div>
+                    <span
+                      style={{
+                        color: themeConfig.colors.text.primary,
+                        fontSize: themeConfig.typography.sizes.base,
+                        fontFamily: themeConfig.typography.fonts.body,
+                        lineHeight: themeConfig.typography.lineHeights.relaxed,
+                        flex: 1,
+                      }}>
+                      {benefit}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </AnimatePresence>
         </div>
       </Container>
     </section>

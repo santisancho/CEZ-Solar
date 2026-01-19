@@ -1,19 +1,21 @@
-import { Hero } from '@/components/sections/Hero';
-import { Propuesta } from '@/components/sections/Propuesta';
-import { About } from '@/components/sections/About';
-import { Benefits } from '@/components/sections/Benefits';
-import { Contact } from '@/components/sections/Contact';
-import { Footer } from '@/components/sections/Footer';
+import { HeroSection } from "@/components/sections/Hero";
+import { PropuestaSection } from "@/components/sections/Propuesta";
+import { AboutSection } from "@/components/sections/About";
+import { VideoShowcase } from "@/components/sections/VideoShowcase";
+import { BenefitsSection } from "@/components/sections/Benefits";
+import { ContactSection } from "@/components/sections/Contact";
+import { FooterSection } from "@/components/sections/Footer";
 
 export default function Home() {
   return (
     <main>
-      <Hero />
-      <Propuesta />
-      <About />
-      <Benefits />
-      <Contact />
-      <Footer />
+      <HeroSection />
+      <AboutSection />
+      <VideoShowcase />
+      <PropuestaSection />
+      <BenefitsSection />
+      <ContactSection />
+      <FooterSection />
     </main>
   );
 }
