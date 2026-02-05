@@ -169,12 +169,16 @@ export const HeroScrolling = ({ onNavbarVisibilityChange }: HeroScrollingProps) 
 
   return (
     <>
-      <section id="inicio" ref={heroRef} className="relative w-full" style={{ minHeight: "100vh", backgroundColor: themeConfig.colors.background.light }}>
+      <section
+        id="inicio"
+        ref={heroRef}
+        className="relative w-full"
+        style={{ minHeight: "100vh", backgroundColor: themeConfig.colors.background.light }}>
         {/* Video de fondo con borde redondeado estilo Ecolite */}
         <div className="fixed inset-0 w-full h-screen z-0 p-3 md:p-4">
-          <div 
+          <div
             className="relative w-full h-full overflow-hidden"
-            style={{ 
+            style={{
               borderRadius: "24px",
               boxShadow: "0 0 0 1px rgba(255,255,255,0.1), 0 25px 50px -12px rgba(0,0,0,0.5)",
             }}>
@@ -210,10 +214,8 @@ export const HeroScrolling = ({ onNavbarVisibilityChange }: HeroScrollingProps) 
         </div>
 
         {/* Cortina que se levanta - Modern gradient con colores de marca */}
-        <div
-          ref={curtainRef}
-          className="fixed inset-0 z-10 overflow-hidden p-3 md:p-4">
-          <div 
+        <div ref={curtainRef} className="fixed inset-0 z-10 overflow-hidden p-3 md:p-4">
+          <div
             className="relative w-full h-full overflow-hidden"
             style={{
               borderRadius: "24px",
@@ -227,210 +229,210 @@ export const HeroScrolling = ({ onNavbarVisibilityChange }: HeroScrollingProps) 
                 )
               `,
             }}>
-          {/* Gradient orbs for depth - usando colores de marca */}
-          <div
-            className="absolute top-0 left-0 w-full h-full"
-            style={{
-              background: `
+            {/* Gradient orbs for depth - usando colores de marca */}
+            <div
+              className="absolute top-0 left-0 w-full h-full"
+              style={{
+                background: `
                 radial-gradient(ellipse 80% 50% at 50% 120%, ${themeConfig.colors.secondary.green}25 0%, transparent 50%),
                 radial-gradient(ellipse 60% 40% at 20% 80%, ${themeConfig.colors.primary.main}40 0%, transparent 50%),
                 radial-gradient(ellipse 60% 40% at 80% 80%, ${themeConfig.colors.secondary.green}20 0%, transparent 50%)
               `,
-            }}
-          />
+              }}
+            />
 
-          {/* Animated glow orb - verde de marca */}
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.15, 0.25, 0.15],
-            }}
-            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
-            style={{
-              background: `radial-gradient(circle, ${themeConfig.colors.secondary.green}50 0%, ${themeConfig.colors.primary.main}30 40%, transparent 70%)`,
-              filter: "blur(60px)",
-            }}
-          />
+            {/* Animated glow orb - verde de marca */}
+            <motion.div
+              animate={{
+                scale: [1, 1.2, 1],
+                opacity: [0.15, 0.25, 0.15],
+              }}
+              transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
+              style={{
+                background: `radial-gradient(circle, ${themeConfig.colors.secondary.green}50 0%, ${themeConfig.colors.primary.main}30 40%, transparent 70%)`,
+                filter: "blur(60px)",
+              }}
+            />
 
-          {/* Secondary accent glow (orange brand color) */}
-          <motion.div
-            animate={{
-              scale: [1, 1.1, 1],
-              opacity: [0.1, 0.2, 0.1],
-            }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/4 w-[400px] h-[400px] rounded-full"
-            style={{
-              background: `radial-gradient(circle, ${themeConfig.colors.secondary.orange}40 0%, transparent 60%)`,
-              filter: "blur(80px)",
-            }}
-          />
+            {/* Secondary accent glow (orange brand color) */}
+            <motion.div
+              animate={{
+                scale: [1, 1.1, 1],
+                opacity: [0.1, 0.2, 0.1],
+              }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/4 w-[400px] h-[400px] rounded-full"
+              style={{
+                background: `radial-gradient(circle, ${themeConfig.colors.secondary.orange}40 0%, transparent 60%)`,
+                filter: "blur(80px)",
+              }}
+            />
 
-          {/* Subtle noise texture */}
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-            }}
-          />
+            {/* Subtle noise texture */}
+            <div
+              className="absolute inset-0 opacity-[0.03]"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+              }}
+            />
 
-          {/* Contenedor del logo */}
-          <div ref={logoContainerRef} className="absolute inset-0 flex items-center justify-center">
-            <div className="flex flex-col items-center gap-6">
-              {/* Logo SVG */}
-              <svg
-                viewBox="0 0 280 130"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="w-[220px] md:w-[280px] lg:w-[360px]"
-                style={{ filter: "drop-shadow(0 0 30px rgba(217, 119, 43, 0.4))" }}>
-                <defs>
-                  <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#fbbf24" />
-                    <stop offset="50%" stopColor="#d9772b" />
-                    <stop offset="100%" stopColor="#b45309" />
-                  </linearGradient>
-                  <filter id="logoGlow">
-                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
-                    <feMerge>
-                      <feMergeNode in="coloredBlur" />
-                      <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                  </filter>
-                </defs>
+            {/* Contenedor del logo */}
+            <div ref={logoContainerRef} className="absolute inset-0 flex items-center justify-center">
+              <div className="flex flex-col items-center gap-6">
+                {/* Logo SVG */}
+                <svg
+                  viewBox="0 0 280 130"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-[220px] md:w-[280px] lg:w-[360px]"
+                  style={{ filter: "drop-shadow(0 0 30px rgba(217, 119, 43, 0.4))" }}>
+                  <defs>
+                    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#fbbf24" />
+                      <stop offset="50%" stopColor="#d9772b" />
+                      <stop offset="100%" stopColor="#b45309" />
+                    </linearGradient>
+                    <filter id="logoGlow">
+                      <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                      <feMerge>
+                        <feMergeNode in="coloredBlur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
 
-                {/* Sol */}
-                <g transform="translate(140, 32)" filter="url(#logoGlow)">
-                  <circle cx="0" cy="0" r="16" fill="url(#sunGrad)" />
-                  <g stroke="url(#sunGrad)" strokeWidth="2.2" strokeLinecap="round">
-                    <line x1="0" y1="-24" x2="0" y2="-30" />
-                    <line x1="0" y1="24" x2="0" y2="30" />
-                    <line x1="-24" y1="0" x2="-30" y2="0" />
-                    <line x1="24" y1="0" x2="30" y2="0" />
-                    <line x1="-17" y1="-17" x2="-22" y2="-22" />
-                    <line x1="17" y1="-17" x2="22" y2="-22" />
-                    <line x1="-17" y1="17" x2="-22" y2="22" />
-                    <line x1="17" y1="17" x2="22" y2="22" />
+                  {/* Sol */}
+                  <g transform="translate(140, 32)" filter="url(#logoGlow)">
+                    <circle cx="0" cy="0" r="16" fill="url(#sunGrad)" />
+                    <g stroke="url(#sunGrad)" strokeWidth="2.2" strokeLinecap="round">
+                      <line x1="0" y1="-24" x2="0" y2="-30" />
+                      <line x1="0" y1="24" x2="0" y2="30" />
+                      <line x1="-24" y1="0" x2="-30" y2="0" />
+                      <line x1="24" y1="0" x2="30" y2="0" />
+                      <line x1="-17" y1="-17" x2="-22" y2="-22" />
+                      <line x1="17" y1="-17" x2="22" y2="-22" />
+                      <line x1="-17" y1="17" x2="-22" y2="22" />
+                      <line x1="17" y1="17" x2="22" y2="22" />
+                    </g>
                   </g>
-                </g>
 
-                {/* Texto principal */}
-                <text
-                  x="140"
-                  y="90"
-                  textAnchor="middle"
-                  fontFamily="system-ui, -apple-system, sans-serif"
-                  fontSize="32"
-                  fontWeight="700"
-                  fill="white"
-                  letterSpacing="0.12em"
-                  filter="url(#logoGlow)">
-                  CEZ SOLAR
-                </text>
+                  {/* Texto principal */}
+                  <text
+                    x="140"
+                    y="90"
+                    textAnchor="middle"
+                    fontFamily="system-ui, -apple-system, sans-serif"
+                    fontSize="32"
+                    fontWeight="700"
+                    fill="white"
+                    letterSpacing="0.12em"
+                    filter="url(#logoGlow)">
+                    CEZ SOLAR
+                  </text>
 
-                {/* Subtítulo */}
-                <text
-                  x="140"
-                  y="112"
-                  textAnchor="middle"
-                  fontFamily="system-ui, -apple-system, sans-serif"
-                  fontSize="9"
-                  fontWeight="400"
-                  fill="#94a3b8"
-                  letterSpacing="0.35em">
-                  CENTRAL ENERGÉTICA ZÁRATE
-                </text>
-              </svg>
+                  {/* Subtítulo */}
+                  <text
+                    x="140"
+                    y="112"
+                    textAnchor="middle"
+                    fontFamily="system-ui, -apple-system, sans-serif"
+                    fontSize="9"
+                    fontWeight="400"
+                    fill="#94a3b8"
+                    letterSpacing="0.35em">
+                    CENTRAL ENERGÉTICA ZÁRATE
+                  </text>
+                </svg>
 
-              {/* Tagline - siempre visible, mismo layout */}
-              <motion.p
-                className="text-white/50 text-sm tracking-[0.3em] uppercase font-light h-5"
-                animate={isLoading ? { opacity: [0.4, 0.8, 0.4] } : { opacity: 1 }}
-                transition={isLoading ? { duration: 2, repeat: Infinity } : { duration: 0.5 }}>
-                {isLoading ? "Cargando energía..." : "Energía que transforma"}
-              </motion.p>
+                {/* Tagline - siempre visible, mismo layout */}
+                <motion.p
+                  className="text-white/50 text-sm tracking-[0.3em] uppercase font-light h-5"
+                  animate={isLoading ? { opacity: [0.4, 0.8, 0.4] } : { opacity: 1 }}
+                  transition={isLoading ? { duration: 2, repeat: Infinity } : { duration: 0.5 }}>
+                  {isLoading ? "Cargando energía..." : "Energía que transforma"}
+                </motion.p>
 
-              {/* Battery-style Progress Bar - fixed height container */}
-              <div className="h-16 flex items-center justify-center">
-                <AnimatePresence mode="wait">
-                  {isLoading ? (
-                    <motion.div
-                      key="loader"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      transition={{ duration: 0.4 }}
-                      className="flex flex-col items-center gap-4">
-                      {/* Battery container with border */}
-                      <div
-                        className="relative flex items-center"
-                        style={{
-                          padding: "4px",
-                          border: "2px solid rgba(255, 255, 255, 0.3)",
-                          borderRadius: "6px",
-                          background: "rgba(0, 0, 0, 0.3)",
-                          backdropFilter: "blur(10px)",
-                        }}>
-                        {/* Battery cells */}
-                        <div className="flex items-center gap-[3px]">
-                          {Array.from({ length: totalPips }).map((_, index) => {
-                            const isFilled = index < filledPips;
+                {/* Battery-style Progress Bar - fixed height container */}
+                <div className="h-16 flex items-center justify-center">
+                  <AnimatePresence mode="wait">
+                    {isLoading ? (
+                      <motion.div
+                        key="loader"
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        transition={{ duration: 0.4 }}
+                        className="flex flex-col items-center gap-4">
+                        {/* Battery container with border */}
+                        <div
+                          className="relative flex items-center"
+                          style={{
+                            padding: "4px",
+                            border: "2px solid rgba(255, 255, 255, 0.3)",
+                            borderRadius: "6px",
+                            background: "rgba(0, 0, 0, 0.3)",
+                            backdropFilter: "blur(10px)",
+                          }}>
+                          {/* Battery cells */}
+                          <div className="flex items-center gap-[3px]">
+                            {Array.from({ length: totalPips }).map((_, index) => {
+                              const isFilled = index < filledPips;
 
-                            return (
-                              <motion.div
-                                key={index}
-                                initial={{ opacity: 0.3 }}
-                                animate={{
-                                  opacity: isFilled ? 1 : 0.2,
-                                  background: isFilled
-                                    ? `linear-gradient(180deg, ${themeConfig.colors.secondary.orange} 0%, #b45309 100%)`
-                                    : "rgba(255, 255, 255, 0.1)",
-                                }}
-                                transition={{ duration: 0.15 }}
-                                style={{
-                                  width: "16px",
-                                  height: "24px",
-                                  borderRadius: "2px",
-                                  boxShadow: isFilled
-                                    ? `0 0 8px ${themeConfig.colors.secondary.orange}60, inset 0 1px 0 rgba(255,255,255,0.3)`
-                                    : "inset 0 1px 0 rgba(255,255,255,0.05)",
-                                }}
-                              />
-                            );
-                          })}
+                              return (
+                                <motion.div
+                                  key={index}
+                                  initial={{ opacity: 0.3 }}
+                                  animate={{
+                                    opacity: isFilled ? 1 : 0.2,
+                                    background: isFilled
+                                      ? `linear-gradient(180deg, ${themeConfig.colors.secondary.orange} 0%, #b45309 100%)`
+                                      : "rgba(255, 255, 255, 0.1)",
+                                  }}
+                                  transition={{ duration: 0.15 }}
+                                  style={{
+                                    width: "16px",
+                                    height: "24px",
+                                    borderRadius: "2px",
+                                    boxShadow: isFilled
+                                      ? `0 0 8px ${themeConfig.colors.secondary.orange}60, inset 0 1px 0 rgba(255,255,255,0.3)`
+                                      : "inset 0 1px 0 rgba(255,255,255,0.05)",
+                                  }}
+                                />
+                              );
+                            })}
+                          </div>
+
+                          {/* Battery tip */}
+                          <div
+                            style={{
+                              width: "4px",
+                              height: "12px",
+                              marginLeft: "3px",
+                              borderRadius: "0 2px 2px 0",
+                              background: "rgba(255, 255, 255, 0.3)",
+                            }}
+                          />
                         </div>
 
-                        {/* Battery tip */}
-                        <div
-                          style={{
-                            width: "4px",
-                            height: "12px",
-                            marginLeft: "3px",
-                            borderRadius: "0 2px 2px 0",
-                            background: "rgba(255, 255, 255, 0.3)",
-                          }}
-                        />
-                      </div>
-
-                      {/* Percentage counter */}
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="text-lg font-bold tabular-nums"
-                          style={{
-                            color: themeConfig.colors.secondary.orange,
-                            textShadow: `0 0 20px ${themeConfig.colors.secondary.orange}60`,
-                            fontFamily: themeConfig.typography.fonts.display,
-                          }}>
-                          {progress}%
-                        </span>
-                      </div>
-                    </motion.div>
-                  ) : null}
-                </AnimatePresence>
+                        {/* Percentage counter */}
+                        <div className="flex items-center gap-2">
+                          <span
+                            className="text-lg font-bold tabular-nums"
+                            style={{
+                              color: themeConfig.colors.secondary.orange,
+                              textShadow: `0 0 20px ${themeConfig.colors.secondary.orange}60`,
+                              fontFamily: themeConfig.typography.fonts.display,
+                            }}>
+                            {progress}%
+                          </span>
+                        </div>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+                </div>
               </div>
             </div>
-          </div>
           </div>
         </div>
 
@@ -449,7 +451,7 @@ export const HeroScrolling = ({ onNavbarVisibilityChange }: HeroScrollingProps) 
         </div>
 
         {/* Scroll indicator fijo - esquina inferior izquierda del contenido */}
-        <div 
+        <div
           ref={heroScrollIndicatorRef}
           className="fixed bottom-12 md:bottom-16 left-8 md:left-16 lg:left-24 z-30 flex items-center gap-3 text-white/60"
           style={{
@@ -457,7 +459,7 @@ export const HeroScrolling = ({ onNavbarVisibilityChange }: HeroScrollingProps) 
             transition: "opacity 0.5s ease-out",
           }}>
           <div className="relative w-5 h-8 rounded-full border border-white/40 flex justify-center">
-            <motion.div 
+            <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
               className="absolute top-1.5 w-1 h-1.5 rounded-full"
@@ -475,25 +477,23 @@ export const HeroScrolling = ({ onNavbarVisibilityChange }: HeroScrollingProps) 
           {siteContent.about.stats.map((stat, index) => (
             <div key={index} className="text-right">
               <div className="flex items-baseline justify-end gap-0.5">
-                <span 
+                <span
                   className="text-2xl md:text-3xl lg:text-4xl font-bold text-white"
-                  style={{ 
+                  style={{
                     fontFamily: themeConfig.typography.fonts.display,
                     textShadow: "0 2px 10px rgba(0,0,0,0.3)",
                   }}>
                   {stat.value.toLocaleString()}
                 </span>
                 {stat.suffix && (
-                  <span 
+                  <span
                     className="text-base md:text-lg lg:text-xl font-medium"
                     style={{ color: themeConfig.colors.secondary.orange }}>
                     {stat.suffix}
                   </span>
                 )}
               </div>
-              <span className="text-[10px] md:text-xs text-white/60 uppercase tracking-wider">
-                {stat.label}
-              </span>
+              <span className="text-[10px] md:text-xs text-white/60 uppercase tracking-wider">{stat.label}</span>
             </div>
           ))}
         </div>
@@ -554,7 +554,11 @@ const HeroSlide = forwardRef<HTMLDivElement, HeroSlideProps>(({ section, index }
                          hover:-translate-y-0.5 hover:shadow-xl"
                 style={{ boxShadow: "0 10px 40px rgba(217, 119, 43, 0.4)" }}>
                 {section.ctaText}
-                <svg className="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg
+                  className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </a>
@@ -571,7 +575,6 @@ const HeroSlide = forwardRef<HTMLDivElement, HeroSlideProps>(({ section, index }
           )}
         </div>
       </div>
-
     </div>
   );
 });

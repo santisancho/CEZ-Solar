@@ -55,7 +55,8 @@ export const siteContent = {
         videoSrc: "/videos/Solar_Farm_Video.mp4",
         eyebrow: "Propuesta de valor",
         title: "Infraestructura\nenergética para\nel desarrollo local",
-        description: "Generación solar integrada al sistema eléctrico, diseñada para fortalecer la competitividad del territorio.",
+        description:
+          "Generación solar integrada al sistema eléctrico, diseñada para fortalecer la competitividad del territorio.",
         ctaText: "Conocer el proyecto",
         ctaLink: "#proyecto",
       },
