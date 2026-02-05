@@ -1,26 +1,31 @@
-import { HeroSection } from "@/components/sections/Hero";
+"use client";
+
+import { useState } from "react";
 import { HeroScrolling } from "@/components/sections/HeroScrolling";
+import { StatementSection } from "@/components/sections/Statement";
 import { AboutSection } from "@/components/sections/About";
-import { VideoShowcase } from "@/components/sections/VideoShowcase";
-import { PropuestaSection } from "@/components/sections/Propuesta";
-import { BenefitsSection } from "@/components/sections/Benefits";
+import { ValuesSection } from "@/components/sections/Values";
+import { CtaSection } from "@/components/sections/Cta";
 import { ContactSection } from "@/components/sections/Contact";
 import { FooterSection } from "@/components/sections/Footer";
+import { Navbar } from "@/components/layout";
 
 export default function Home() {
+  const [showNavbar, setShowNavbar] = useState(false);
+
   return (
-    <main>
-      <HeroScrolling />
+    <>
+      <Navbar isVisible={showNavbar} />
 
-      {/* Hero original (comentado - puedes elegir cual usar) */}
-      {/* <HeroSection /> */}
-
-      <AboutSection />
-      <VideoShowcase />
-      <PropuestaSection />
-      <BenefitsSection />
-      <ContactSection />
-      <FooterSection />
-    </main>
+      <main>
+        <HeroScrolling onNavbarVisibilityChange={setShowNavbar} />
+        <StatementSection />
+        <AboutSection />
+        <ValuesSection />
+        <CtaSection />
+        <ContactSection />
+        <FooterSection />
+      </main>
+    </>
   );
 }

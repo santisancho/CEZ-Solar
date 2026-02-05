@@ -1,226 +1,186 @@
 export const siteContent = {
   metadata: {
-    title: "PFZ Solar | Parque Fotovoltaico Zárate",
+    title: "CEZ Solar | Central Energética Zárate",
     description:
-      "Energía solar integrada al sistema eléctrico. Previsibilidad, estabilidad y cumplimiento normativo para empresas que planifican a largo plazo.",
-    keywords: "energía solar, parque fotovoltaico, Zárate, energía renovable, B2B, cooperativa eléctrica",
+      "Generación de energía renovable integrada al sistema energético, fortaleciendo el desarrollo productivo y social del territorio.",
+    keywords: "energía solar, central energética, Zárate, energía renovable, cooperativa eléctrica, energía limpia",
   },
 
   navigation: {
     logo: {
-      src: "/images/logo.svg",
-      alt: "PFZ Solar - Parque Fotovoltaico Zárate",
-      width: 180,
-      height: 60,
+      text: "CEZ",
+      solar: "SOLAR",
     },
     links: [
-      { label: "Inicio", href: "#hero" },
-      { label: "Propuesta", href: "#propuesta" },
-      { label: "Beneficios", href: "#beneficios" },
-      { label: "Contacto", href: "#contacto" },
+      { label: "Inicio", href: "#inicio" },
+      { label: "El Proyecto", href: "#proyecto" },
+      { label: "Valores", href: "#valores" },
+      { label: "Contacto", href: "#contacto", isCta: true },
     ],
+  },
+
+  loader: {
+    brand: "CEZ SOLAR",
+    tagline: "Central Energética Zárate",
+    duration: 2500,
   },
 
   hero: {
     eyebrow: "Cooperativa Eléctrica de Zárate",
-    title: "Decidir mejor también es decidir cómo usar la energía",
+    title: "Energía limpia para el futuro",
     subtitle:
-      "Energía solar integrada al sistema eléctrico. Previsibilidad, estabilidad y cumplimiento normativo para empresas que planifican a largo plazo.",
+      "Generación de energía renovable integrada al sistema energético, fortaleciendo el desarrollo productivo y social del territorio.",
+    backgroundVideo: "/videos/Drone_Solar_Panel_Sunset.mp4",
+    backgroundImage: "/images/hero-bg.jpg",
     cta: {
-      primary: { text: "Agendar reunión", href: "#reunion" },
-      secondary: { text: "Quiero más información", href: "#contacto" },
+      primary: { text: "Conocer el Proyecto", href: "#proyecto" },
+      secondary: { text: "Contactanos", href: "#contacto" },
     },
-    stats: [
-      { value: "100", suffix: " años", label: "de trayectoria cooperativa" },
-      { value: "Mar-Abr", suffix: " 2026", label: "inicio operativo" },
-      { value: "Etapa", suffix: " 1", label: "en comercialización" },
-    ],
+    scrollIndicator: {
+      text: "Scroll",
+    },
   },
 
   heroScrolling: {
     sections: [
       {
         id: "intro",
-        videoSrc: "/videos/Drone_Solar_Panel_Sunset.mp4",
-        title: "Decidir mejor también es decidir cómo usar la energía",
-        subtitle: "Cooperativa Eléctrica de Zárate",
-        description: "Energía solar integrada al sistema eléctrico",
+        videoSrc: "/videos/Solar_Farm_Video.mp4",
+        eyebrow: "Cooperativa Eléctrica de Zárate • Desde 1935",
+        title: "Energía es\nconocimiento.\nConocimiento\nes poder.",
+        description: "Una decisión estratégica para quienes planifican a largo plazo.",
       },
       {
         id: "power",
-        videoSrc: "/videos/Drone_Solar_Panel_Sunset.mp4",
-        title: "Energía que potencia tu negocio",
-        subtitle: "Infraestructura confiable para energía limpia y previsible",
-        description: "Conocé nuestra propuesta y cómo la implementamos por etapas",
-        ctaText: "Ver propuesta",
-        ctaLink: "#propuesta",
-      },
-    ],
-  },
-
-  propuesta: {
-    sectionTitle: "Una decisión estratégica, no un gesto simbólico",
-    sectionSubtitle:
-      "El Parque Solar no se presenta como un desarrollo tecnológico aislado, sino como un activo energético de largo plazo, integrado al sistema eléctrico.",
-    pillars: [
-      {
-        id: "previsibilidad",
-        icon: "chart-line",
-        title: "Previsibilidad económica",
-        description:
-          "Planificar costos energéticos y reducir incertidumbre en su estructura financiera con contratos de largo plazo.",
-        color: "primary",
-      },
-      {
-        id: "respaldo",
-        icon: "shield-check",
-        title: "Respaldo institucional",
-        description:
-          "Trayectoria de 100 años de la Cooperativa Eléctrica de Zárate garantizando confianza y continuidad operativa.",
-        color: "primary",
-      },
-      {
-        id: "simplicidad",
-        icon: "zap",
-        title: "Simplicidad operativa",
-        description:
-          "Incorporar energía solar sin alterar su operación actual. Integración transparente al sistema eléctrico existente.",
-        color: "secondary",
-      },
-      {
-        id: "sustentabilidad",
-        icon: "leaf",
-        title: "Sustentabilidad con sentido",
-        description:
-          "Cumplimiento de criterios ESG como consecuencia de decisiones económicamente sólidas, no como eje discursivo.",
-        color: "secondary",
+        videoSrc: "/videos/Solar_Farm_Video.mp4",
+        eyebrow: "Propuesta de valor",
+        title: "Infraestructura\nenergética para\nel desarrollo local",
+        description: "Generación solar integrada al sistema eléctrico, diseñada para fortalecer la competitividad del territorio.",
+        ctaText: "Conocer el proyecto",
+        ctaLink: "#proyecto",
       },
     ],
   },
 
   about: {
-    sectionTitle: "Un parque solar integrado al sistema",
+    badge: "Nuestra Historia",
+    sectionTitle: "Desde 1935 construyendo comunidad",
     intro:
-      "El Parque Fotovoltaico Zárate forma parte del sistema eléctrico nacional y opera bajo marcos regulatorios vigentes, aportando energía limpia y previsible a empresas que buscan estabilidad y cumplimiento normativo.",
-    features: [
+      "La Cooperativa de Electricidad y Servicios Anexos Ltda. de Zárate fue fundada el 12 de mayo de 1935 por un grupo de hombres y mujeres que, mediante el trabajo colectivo, generaron una alternativa solidaria para el suministro de energía eléctrica.",
+    description:
+      "Hoy, frente a un sistema energético en transformación, la Cooperativa da un paso más mediante la producción de energía renovable de forma local, integrada y confiable.",
+    image: "/images/panel-solar.jpg",
+    stats: [
+      { value: 90, suffix: "", label: "Años de Historia" },
+      { value: 100, suffix: "%", label: "Energía Limpia" },
+      { value: 5000, suffix: "", label: "Paneles Solares" },
+      { value: 2, suffix: "MW", label: "Capacidad Instalada" },
+    ],
+    missionVision: {
+      vision: {
+        title: "Visión",
+        description:
+          "Ser el referente regional en la generación de energía solar, integrada al sistema energético de manera responsable y planificada, como parte del desarrollo productivo y territorial de largo plazo.",
+      },
+      mission: {
+        title: "Misión",
+        description:
+          "Desarrollar y operar generación de energía solar como parte de la ampliación de servicios de la Cooperativa, fortaleciendo el sistema energético local y acompañando el crecimiento productivo y social del territorio.",
+      },
+    },
+  },
+
+  values: {
+    badge: "Nuestros Pilares",
+    sectionTitle: "Valores que nos Definen",
+    items: [
       {
-        title: "Infraestructura confiable",
-        description: "Desarrollo por etapas con inicio operativo en marzo-abril 2026, diseñado como modelo replicable.",
+        number: "01",
+        title: "Transparencia y Claridad",
+        description:
+          "Comunicar de manera clara y verificable cómo funciona la generación solar, sus alcances y límites.",
       },
       {
-        title: "Integración al sistema",
-        description: "Conexión directa al sistema eléctrico nacional bajo marcos regulatorios vigentes.",
+        number: "02",
+        title: "Participación Colectiva",
+        description:
+          "Tomar decisiones desde una lógica cooperativa, entendiendo la energía como una construcción colectiva.",
       },
       {
-        title: "Planificación de largo plazo",
-        description: "Proyecto pensado como activo energético estratégico con visión a múltiples etapas de desarrollo.",
+        number: "03",
+        title: "Eficiencia Energética",
+        description:
+          "Desarrollar y operar infraestructura de manera responsable, optimizando recursos y asegurando sostenibilidad.",
+      },
+      {
+        number: "04",
+        title: "Calidad y Confiabilidad",
+        description: "Producir energía estable, segura y confiable para quienes dependen del sistema.",
+      },
+      {
+        number: "05",
+        title: "Compromiso Local",
+        description:
+          "Utilizar la generación energética como herramienta para fortalecer el desarrollo productivo y la calidad de vida del territorio.",
       },
     ],
   },
 
-  benefits: {
-    sectionTitle: "Beneficios para su empresa",
-    sectionSubtitle:
-      "La decisión de contratación no responde a un único perfil, sino a un proceso de decisión colegiada.",
-    targetRoles: [
-      {
-        role: "Finanzas",
-        icon: "calculator",
-        focus: "Previsibilidad, costos y riesgo",
-        benefits: [
-          "Estabilidad de costos energéticos",
-          "Previsibilidad presupuestaria",
-          "Planificación a mediano y largo plazo",
-        ],
-      },
-      {
-        role: "Operaciones",
-        icon: "settings",
-        focus: "Confiabilidad y continuidad",
-        benefits: ["Continuidad del suministro garantizada", "Sin alteración operativa", "Integración transparente"],
-      },
-      {
-        role: "Dirección",
-        icon: "briefcase",
-        focus: "Estrategia y reputación",
-        benefits: [
-          "Decisión estratégica de largo plazo",
-          "Fortalecimiento institucional",
-          "Alineación con mejores prácticas",
-        ],
-      },
-      {
-        role: "Sustentabilidad",
-        icon: "target",
-        focus: "Cumplimiento y reportes",
-        benefits: [
-          "Cumplimiento normativo ESG",
-          "Datos verificables para reportes",
-          "Anticipación a exigencias futuras",
-        ],
-      },
-    ],
+  cta: {
+    title: "Energía limpia para las generaciones futuras",
+    subtitle: "Formá parte de la transformación energética de Zárate",
+    buttonText: "Contactanos",
+    buttonHref: "#contacto",
+    backgroundImage: "/images/cta-bg.jpg",
   },
 
   contact: {
-    sectionTitle: "Hablemos sobre su estrategia energética",
-    sectionSubtitle:
-      "Estamos disponibles para explicar cómo funciona la integración al parque solar y responder todas sus consultas.",
+    badge: "Contacto",
+    sectionTitle: "Hablemos sobre el futuro energético",
+    description:
+      "Si tenés consultas sobre el proyecto o querés conocer más sobre cómo participar de la transición energética, estamos para ayudarte.",
+    details: [
+      { icon: "map-pin", text: "Zárate, Buenos Aires, Argentina" },
+      { icon: "phone", text: "+54 3487 123456", href: "tel:+543487123456" },
+      { icon: "mail", text: "info@cezsolar.com.ar", href: "mailto:info@cezsolar.com.ar" },
+    ],
     form: {
-      title: "Solicitar información",
       fields: [
-        { name: "empresa", label: "Empresa", type: "text", required: true, placeholder: "Nombre de su empresa" },
-        { name: "nombre", label: "Nombre y apellido", type: "text", required: true, placeholder: "Su nombre completo" },
-        { name: "cargo", label: "Cargo", type: "text", required: true, placeholder: "Su posición en la empresa" },
-        { name: "email", label: "Email", type: "email", required: true, placeholder: "email@empresa.com" },
-        { name: "telefono", label: "Teléfono", type: "tel", required: false, placeholder: "+54 9 11 xxxx xxxx" },
-        {
-          name: "mensaje",
-          label: "Consulta",
-          type: "textarea",
-          required: true,
-          placeholder: "Cuéntenos sobre sus necesidades energéticas...",
-        },
+        { name: "name", label: "Nombre completo", type: "text", required: true },
+        { name: "email", label: "Email", type: "email", required: true },
+        { name: "company", label: "Empresa / Organización", type: "text", required: false },
+        { name: "message", label: "Mensaje", type: "textarea", required: true, rows: 4 },
       ],
-      submitText: "Enviar consulta",
-      successMessage: "Gracias por su consulta. Nos contactaremos a la brevedad.",
-      errorMessage: "Hubo un error al enviar el formulario. Por favor intente nuevamente.",
-    },
-    meeting: {
-      title: "Agendar reunión",
-      description:
-        "Reserve una reunión con nuestro equipo técnico-comercial para evaluar cómo el parque solar puede integrarse a su estrategia energética.",
-      calendlyUrl: "https://calendly.com/pfz-solar",
-      buttonText: "Agendar reunión",
+      submitText: "Enviar Mensaje",
+      successMessage: "¡Mensaje Enviado!",
     },
   },
 
   footer: {
     about: {
-      title: "PFZ Solar",
-      description:
-        "Parque Fotovoltaico Zárate. Desarrollado por la Cooperativa de Electricidad y Servicios Anexos Ltda. de Zárate.",
+      title: "CEZ Solar",
+      tagline: "Central Energética Zárate",
+      description: "Cooperativa de Electricidad y Servicios Anexos Ltda. de Zárate. Desde 1935 construyendo comunidad.",
       logo: "/images/logo.svg",
     },
-    contact: {
-      title: "Contacto",
+    links: {
+      title: "Enlaces",
       items: [
-        { icon: "mail", text: "info@pfzsolar.coop.ar", href: "mailto:info@pfzsolar.coop.ar" },
-        { icon: "phone", text: "+54 3487 xxxxxx", href: "tel:+543487xxxxxx" },
-        { icon: "map-pin", text: "Zárate, Buenos Aires, Argentina", href: null },
+        { label: "Inicio", href: "#inicio" },
+        { label: "El Proyecto", href: "#proyecto" },
+        { label: "Valores", href: "#valores" },
+        { label: "Contacto", href: "#contacto" },
       ],
     },
     legal: {
-      copyright: `© ${new Date().getFullYear()} PFZ Solar. Todos los derechos reservados.`,
-      links: [
-        { label: "Términos y condiciones", href: "#" },
-        { label: "Política de privacidad", href: "#" },
+      title: "Legal",
+      items: [
+        { label: "Términos y Condiciones", href: "#" },
+        { label: "Política de Privacidad", href: "#" },
+        { label: "Marco Regulatorio", href: "#" },
       ],
     },
-    social: [
-      { platform: "linkedin", url: "https://linkedin.com/company/pfz-solar", icon: "linkedin" },
-      { platform: "instagram", url: "https://instagram.com/pfzsolar", icon: "instagram" },
-    ],
+    copyright: `© ${new Date().getFullYear()} CEZ Solar - Cooperativa Eléctrica de Zárate. Todos los derechos reservados.`,
   },
 } as const;
 

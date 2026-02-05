@@ -4,20 +4,19 @@ import { useState, useRef, useEffect } from "react";
 import { siteContent, themeConfig } from "@/config";
 import { Container } from "@/components/ui/Container";
 import { motion } from "framer-motion";
-import { Send, Calendar, CheckCircle2, AlertCircle } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import gsap from "gsap";
+
+const iconMap = {
+  "map-pin": MapPin,
+  phone: Phone,
+  mail: Mail,
+};
 
 export const ContactSection = () => {
   const { contact } = siteContent;
-  const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [formData, setFormData] = useState({
-    empresa: "",
-    nombre: "",
-    cargo: "",
-    email: "",
-    telefono: "",
-    mensaje: "",
-  });
+  const [formState, setFormState] = useState<"idle" | "submitting" | "success">("idle");
+  const [formData, setFormData] = useState<Record<string, string>>({});
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
@@ -45,30 +44,20 @@ export const ContactSection = () => {
     e.preventDefault();
     setFormState("submitting");
 
-    // Mock submission (replace with real API call)
+    // Simular envío
     setTimeout(() => {
       console.log("Form submitted:", formData);
       setFormState("success");
 
-      // Reset form after 3 seconds
+      // Reset después de 3 segundos
       setTimeout(() => {
         setFormState("idle");
-        setFormData({ empresa: "", nombre: "", cargo: "", email: "", telefono: "", mensaje: "" });
+        setFormData({});
+        if (formRef.current) {
+          formRef.current.reset();
+        }
       }, 3000);
     }, 1500);
-  };
-
-  const inputStyle = {
-    width: "100%",
-    padding: themeConfig.spacing.md,
-    fontSize: themeConfig.typography.sizes.base,
-    fontFamily: themeConfig.typography.fonts.body,
-    color: themeConfig.colors.text.primary,
-    background: themeConfig.colors.background.light,
-    border: `2px solid ${themeConfig.colors.border.light}`,
-    borderRadius: themeConfig.borderRadius.md,
-    outline: "none",
-    transition: themeConfig.transitions.smooth,
   };
 
   return (
@@ -96,17 +85,36 @@ export const ContactSection = () => {
       />
 
       <Container style={{ position: "relative", zIndex: 1 }}>
-        {/* Header */}
-        <div className="text-center" style={{ marginBottom: themeConfig.spacing["3xl"] }}>
+        <div
+          className="grid lg:grid-cols-2 gap-16"
+          style={{
+            maxWidth: "1200px",
+            marginLeft: "auto",
+            marginRight: "auto",
+          }}>
+          {/* Left - Info */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}>
+            transition={{ duration: 0.8 }}>
+            <span
+              style={{
+                display: "inline-block",
+                color: themeConfig.colors.secondary.orange,
+                fontSize: themeConfig.typography.sizes.sm,
+                fontWeight: themeConfig.typography.weights.bold,
+                letterSpacing: "2px",
+                textTransform: "uppercase",
+                marginBottom: themeConfig.spacing.sm,
+              }}>
+              {contact.badge}
+            </span>
+
             <h2
               style={{
                 color: themeConfig.colors.primary.main,
-                fontSize: "clamp(2rem, 5vw, 3.5rem)",
+                fontSize: "clamp(2rem, 5vw, 3rem)",
                 fontFamily: themeConfig.typography.fonts.display,
                 fontWeight: themeConfig.typography.weights.bold,
                 marginBottom: themeConfig.spacing.lg,
@@ -114,32 +122,82 @@ export const ContactSection = () => {
               }}>
               {contact.sectionTitle}
             </h2>
+
+            <p
+              style={{
+                color: themeConfig.colors.text.secondary,
+                fontSize: themeConfig.typography.sizes.lg,
+                fontFamily: themeConfig.typography.fonts.body,
+                lineHeight: themeConfig.typography.lineHeights.relaxed,
+                marginBottom: themeConfig.spacing.xl,
+              }}>
+              {contact.description}
+            </p>
+
+            {/* Contact Details */}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: themeConfig.spacing.lg,
+              }}>
+              {contact.details.map((detail, index) => {
+                const IconComponent = iconMap[detail.icon as keyof typeof iconMap];
+                const hasHref = "href" in detail && detail.href;
+
+                const content = (
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: themeConfig.spacing.md,
+                    }}>
+                    <div
+                      style={{
+                        width: "48px",
+                        height: "48px",
+                        borderRadius: themeConfig.borderRadius.md,
+                        backgroundColor: `${themeConfig.colors.secondary.orange}15`,
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                      }}>
+                      <IconComponent size={24} color={themeConfig.colors.secondary.orange} strokeWidth={1.5} />
+                    </div>
+                    <span
+                      style={{
+                        color: themeConfig.colors.text.secondary,
+                        fontSize: themeConfig.typography.sizes.base,
+                        fontFamily: themeConfig.typography.fonts.body,
+                      }}>
+                      {detail.text}
+                    </span>
+                  </div>
+                );
+
+                if (hasHref) {
+                  return (
+                    <motion.a
+                      key={index}
+                      href={"href" in detail ? detail.href : undefined}
+                      whileHover={{ x: 5 }}
+                      style={{
+                        textDecoration: "none",
+                        cursor: "pointer",
+                      }}>
+                      {content}
+                    </motion.a>
+                  );
+                }
+
+                return <div key={index}>{content}</div>;
+              })}
+            </div>
           </motion.div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{
-              color: themeConfig.colors.text.primary,
-              fontSize: themeConfig.typography.sizes.xl,
-              fontFamily: themeConfig.typography.fonts.body,
-              lineHeight: themeConfig.typography.lineHeights.relaxed,
-              maxWidth: "800px",
-              marginLeft: "auto",
-              marginRight: "auto",
-            }}
-            className="text-base md:text-lg lg:text-xl">
-            {contact.sectionSubtitle}
-          </motion.p>
-        </div>
-
-        {/* Two-column layout */}
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Left - Form */}
+          {/* Right - Form */}
           <motion.div
-            initial={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}>
@@ -147,214 +205,114 @@ export const ContactSection = () => {
               ref={formRef}
               onSubmit={handleSubmit}
               style={{
-                background: themeConfig.colors.background.light,
-                border: `1px solid ${themeConfig.colors.border.light}`,
-                borderRadius: themeConfig.borderRadius.xl,
-                padding: themeConfig.spacing["2xl"],
-                boxShadow: themeConfig.shadows.lg,
+                backgroundColor: themeConfig.colors.background.light,
+                padding: themeConfig.spacing.xl,
+                borderRadius: themeConfig.borderRadius.md,
+                border: `1px solid rgba(15, 42, 68, 0.1)`,
               }}>
-              {/* Form Fields */}
-              {contact.form.fields.map((field, index) => {
-                const isTextarea = field.type === "textarea";
-                const fieldValue = formData[field.name as keyof typeof formData] || "";
+              {contact.form.fields.map((field) => (
+                <div
+                  key={field.name}
+                  style={{
+                    marginBottom: themeConfig.spacing.lg,
+                  }}>
+                  <label
+                    htmlFor={field.name}
+                    style={{
+                      display: "block",
+                      marginBottom: themeConfig.spacing.xs,
+                      fontWeight: themeConfig.typography.weights.medium,
+                      color: themeConfig.colors.primary.main,
+                      fontSize: themeConfig.typography.sizes.sm,
+                    }}>
+                    {field.label}
+                    {field.required && <span style={{ color: themeConfig.colors.secondary.orange }}> *</span>}
+                  </label>
 
-                return (
-                  <div key={field.name} style={{ marginBottom: themeConfig.spacing.lg }}>
-                    <label
-                      htmlFor={field.name}
+                  {field.type === "textarea" ? (
+                    <textarea
+                      id={field.name}
+                      name={field.name}
+                      rows={field.rows || 4}
+                      required={field.required}
+                      onChange={handleChange}
                       style={{
-                        display: "block",
-                        color: themeConfig.colors.text.primary,
-                        fontSize: themeConfig.typography.sizes.sm,
+                        width: "100%",
+                        padding: themeConfig.spacing.md,
+                        border: `1px solid rgba(15, 42, 68, 0.2)`,
+                        borderRadius: themeConfig.borderRadius.sm,
                         fontFamily: themeConfig.typography.fonts.body,
-                        fontWeight: themeConfig.typography.weights.medium,
-                        marginBottom: themeConfig.spacing.xs,
-                      }}>
-                      {field.label}
-                      {field.required && <span style={{ color: themeConfig.colors.secondary.orange }}> *</span>}
-                    </label>
-                    {isTextarea ? (
-                      <textarea
-                        id={field.name}
-                        name={field.name}
-                        value={fieldValue}
-                        onChange={handleChange}
-                        required={field.required}
-                        placeholder={field.placeholder}
-                        rows={5}
-                        style={{ ...inputStyle, resize: "vertical" }}
-                        onFocus={(e) => {
-                          e.currentTarget.style.borderColor = themeConfig.colors.secondary.orange;
-                          e.currentTarget.style.boxShadow = `0 0 0 3px ${themeConfig.colors.secondary.orange}15`;
-                        }}
-                        onBlur={(e) => {
-                          e.currentTarget.style.borderColor = themeConfig.colors.border.light;
-                          e.currentTarget.style.boxShadow = "none";
-                        }}
-                      />
-                    ) : (
-                      <input
-                        type={field.type}
-                        id={field.name}
-                        name={field.name}
-                        value={fieldValue}
-                        onChange={handleChange}
-                        required={field.required}
-                        placeholder={field.placeholder}
-                        style={inputStyle}
-                        onFocus={(e) => {
-                          e.target.style.borderColor = themeConfig.colors.secondary.orange;
-                          e.target.style.boxShadow = `0 0 0 3px ${themeConfig.colors.secondary.orange}15`;
-                        }}
-                        onBlur={(e) => {
-                          e.target.style.borderColor = themeConfig.colors.border.light;
-                          e.target.style.boxShadow = "none";
-                        }}
-                      />
-                    )}
-                  </div>
-                );
-              })}
+                        fontSize: themeConfig.typography.sizes.base,
+                        backgroundColor: themeConfig.colors.background.light,
+                        color: themeConfig.colors.text.primary,
+                        resize: "vertical",
+                        outline: "none",
+                        transition: "border-color 0.3s ease",
+                      }}
+                      onFocus={(e) => {
+                        e.currentTarget.style.borderColor = themeConfig.colors.secondary.orange;
+                      }}
+                      onBlur={(e) => {
+                        e.currentTarget.style.borderColor = "rgba(15, 42, 68, 0.2)";
+                      }}
+                    />
+                  ) : (
+                    <input
+                      type={field.type}
+                      id={field.name}
+                      name={field.name}
+                      required={field.required}
+                      onChange={handleChange}
+                      style={{
+                        width: "100%",
+                        padding: themeConfig.spacing.md,
+                        border: `1px solid rgba(15, 42, 68, 0.2)`,
+                        borderRadius: themeConfig.borderRadius.sm,
+                        fontFamily: themeConfig.typography.fonts.body,
+                        fontSize: themeConfig.typography.sizes.base,
+                        backgroundColor: themeConfig.colors.background.light,
+                        color: themeConfig.colors.text.primary,
+                        outline: "none",
+                        transition: "border-color 0.3s ease",
+                      }}
+                      onFocus={(e) => {
+                        e.currentTarget.style.borderColor = themeConfig.colors.secondary.orange;
+                      }}
+                      onBlur={(e) => {
+                        e.currentTarget.style.borderColor = "rgba(15, 42, 68, 0.2)";
+                      }}
+                    />
+                  )}
+                </div>
+              ))}
 
-              {/* Submit Button */}
               <motion.button
                 type="submit"
-                disabled={formState === "submitting" || formState === "success"}
-                whileHover={{ scale: formState === "idle" || formState === "error" ? 1.02 : 1 }}
-                whileTap={{ scale: formState === "idle" || formState === "error" ? 0.98 : 1 }}
+                disabled={formState === "submitting"}
+                whileHover={{ scale: formState === "idle" ? 1.02 : 1 }}
+                whileTap={{ scale: formState === "idle" ? 0.98 : 1 }}
                 style={{
                   width: "100%",
-                  padding: `${themeConfig.spacing.md} ${themeConfig.spacing.xl}`,
-                  fontSize: themeConfig.typography.sizes.base,
-                  fontFamily: themeConfig.typography.fonts.body,
-                  fontWeight: themeConfig.typography.weights.medium,
+                  padding: themeConfig.spacing.md,
+                  backgroundColor:
+                    formState === "success" ? themeConfig.colors.secondary.green : themeConfig.colors.secondary.orange,
                   color: themeConfig.colors.text.light,
-                  background:
-                    formState === "success"
-                      ? themeConfig.colors.secondary.green
-                      : formState === "error"
-                        ? "#dc2626"
-                        : themeConfig.colors.secondary.orange,
                   border: "none",
-                  borderRadius: themeConfig.borderRadius.md,
-                  cursor: formState === "idle" || formState === "error" ? "pointer" : "not-allowed",
-                  transition: themeConfig.transitions.smooth,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  gap: themeConfig.spacing.sm,
+                  borderRadius: themeConfig.borderRadius.sm,
+                  fontFamily: themeConfig.typography.fonts.body,
+                  fontSize: themeConfig.typography.sizes.base,
+                  fontWeight: themeConfig.typography.weights.medium,
+                  cursor: formState === "submitting" ? "not-allowed" : "pointer",
+                  transition: "all 0.3s ease",
                   opacity: formState === "submitting" ? 0.7 : 1,
                 }}>
-                {formState === "idle" && (
-                  <>
-                    <Send size={20} />
-                    {contact.form.submitText}
-                  </>
-                )}
-                {formState === "submitting" && "Enviando..."}
-                {formState === "success" && (
-                  <>
-                    <CheckCircle2 size={20} />
-                    {contact.form.successMessage}
-                  </>
-                )}
-                {formState === "error" && (
-                  <>
-                    <AlertCircle size={20} />
-                    {contact.form.errorMessage}
-                  </>
-                )}
+                {formState === "submitting"
+                  ? "Enviando..."
+                  : formState === "success"
+                    ? contact.form.successMessage
+                    : contact.form.submitText}
               </motion.button>
             </form>
-          </motion.div>
-
-          {/* Right - Meeting Scheduler */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}>
-            <div
-              style={{
-                background: `linear-gradient(135deg, ${themeConfig.colors.primary.main}05 0%, ${themeConfig.colors.secondary.orange}05 100%)`,
-                border: `1px solid ${themeConfig.colors.border.light}`,
-                borderRadius: themeConfig.borderRadius.xl,
-                padding: themeConfig.spacing["2xl"],
-                boxShadow: themeConfig.shadows.lg,
-                height: "100%",
-                display: "flex",
-                flexDirection: "column",
-                gap: themeConfig.spacing.xl,
-              }}>
-              {/* Header */}
-              <div>
-                <div
-                  style={{
-                    width: "64px",
-                    height: "64px",
-                    borderRadius: themeConfig.borderRadius.lg,
-                    background: `${themeConfig.colors.secondary.orange}15`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    marginBottom: themeConfig.spacing.md,
-                  }}>
-                  <Calendar size={32} color={themeConfig.colors.secondary.orange} strokeWidth={1.5} />
-                </div>
-
-                <h3
-                  style={{
-                    color: themeConfig.colors.primary.main,
-                    fontSize: themeConfig.typography.sizes["2xl"],
-                    fontFamily: themeConfig.typography.fonts.display,
-                    fontWeight: themeConfig.typography.weights.bold,
-                    marginBottom: themeConfig.spacing.sm,
-                  }}>
-                  {contact.meeting.title}
-                </h3>
-
-                <p
-                  style={{
-                    color: themeConfig.colors.text.primary,
-                    fontSize: themeConfig.typography.sizes.base,
-                    fontFamily: themeConfig.typography.fonts.body,
-                    lineHeight: themeConfig.typography.lineHeights.relaxed,
-                  }}>
-                  {contact.meeting.description}
-                </p>
-              </div>
-
-              {/* Calendly placeholder */}
-              <div
-                style={{
-                  flex: 1,
-                  background: themeConfig.colors.background.light,
-                  borderRadius: themeConfig.borderRadius.lg,
-                  border: `2px dashed ${themeConfig.colors.border.light}`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  minHeight: "300px",
-                  padding: themeConfig.spacing.xl,
-                }}>
-                <div style={{ textAlign: "center" }}>
-                  <Calendar
-                    size={48}
-                    color={themeConfig.colors.text.secondary}
-                    strokeWidth={1}
-                    style={{ margin: "0 auto", marginBottom: themeConfig.spacing.md }}
-                  />
-                  <p
-                    style={{
-                      color: themeConfig.colors.text.secondary,
-                      fontSize: themeConfig.typography.sizes.base,
-                      fontFamily: themeConfig.typography.fonts.body,
-                    }}>
-                    Calendly integration placeholder
-                  </p>
-                </div>
-              </div>
-            </div>
           </motion.div>
         </div>
       </Container>

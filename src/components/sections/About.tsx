@@ -4,28 +4,24 @@ import { useEffect, useRef } from "react";
 import { siteContent, themeConfig } from "@/config";
 import { Container } from "@/components/ui/Container";
 import { motion } from "framer-motion";
-import { CheckCircle2, Zap, Shield, TrendingUp } from "lucide-react";
+import { Target, Layers } from "lucide-react";
 import gsap from "gsap";
-
-const iconMap = [Zap, Shield, TrendingUp];
 
 export const AboutSection = () => {
   const { about } = siteContent;
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const featuresRef = useRef<(HTMLDivElement | null)[]>([]);
+  const statsRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
-    // Animate features
-    featuresRef.current.forEach((feature, index) => {
-      if (!feature) return;
+    // Animate stats counters
+    statsRefs.current.forEach((stat) => {
+      if (!stat) return;
 
-      gsap.from(feature, {
+      gsap.from(stat, {
         opacity: 0,
-        y: 40,
-        duration: 0.8,
-        delay: index * 0.15,
+        y: 30,
+        duration: 0.6,
         scrollTrigger: {
-          trigger: feature,
+          trigger: stat,
           start: "top 85%",
           toggleActions: "play none none reverse",
         },
@@ -33,377 +29,344 @@ export const AboutSection = () => {
     });
   }, []);
 
+  const animateCounter = (element: HTMLElement, target: number, suffix: string) => {
+    let current = 0;
+    const duration = 2000;
+    const increment = target / (duration / 16);
+
+    const updateCounter = () => {
+      current += increment;
+      if (current < target) {
+        element.textContent = Math.floor(current).toLocaleString();
+        requestAnimationFrame(updateCounter);
+      } else {
+        element.textContent = target.toLocaleString();
+      }
+    };
+
+    updateCounter();
+  };
+
   return (
     <section
-      id="about"
+      id="proyecto"
       style={{
         position: "relative",
         overflow: "hidden",
         backgroundColor: themeConfig.colors.background.light,
       }}>
-      {/* Gradient Mesh Background */}
+      {/* Stats Section - Full Width */}
       <div
-        className="gradient-mesh"
         style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          width: "100%",
-          height: "100%",
-          opacity: 0.5,
-        }}
-      />
-
-      <Container
-        style={{
-          position: "relative",
-          zIndex: 1,
-          paddingTop: themeConfig.spacing["4xl"],
-          paddingBottom: themeConfig.spacing["4xl"],
+          backgroundColor: themeConfig.colors.background.light,
+          paddingTop: themeConfig.spacing["3xl"],
+          paddingBottom: themeConfig.spacing["3xl"],
         }}>
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Left Column - Content */}
-          <div>
-            {/* Section Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}>
-              <div
+        <Container>
+          <div
+            className="grid grid-cols-2 md:grid-cols-4 gap-8"
+            style={{
+              maxWidth: "1200px",
+              marginLeft: "auto",
+              marginRight: "auto",
+            }}>
+            {about.stats.map((stat, index) => (
+              <motion.div
+                key={index}
+                ref={(el) => {
+                  statsRefs.current[index] = el;
+                }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: themeConfig.spacing.sm,
-                  padding: `${themeConfig.spacing.xs} ${themeConfig.spacing.md}`,
-                  background: `${themeConfig.colors.secondary.orange}15`,
-                  border: `1px solid ${themeConfig.colors.secondary.orange}40`,
-                  borderRadius: themeConfig.borderRadius.full,
-                  marginBottom: themeConfig.spacing.lg,
+                  textAlign: "center",
+                  padding: themeConfig.spacing.lg,
                 }}>
-                <CheckCircle2 size={16} color={themeConfig.colors.secondary.orange} strokeWidth={2.5} />
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    justifyContent: "center",
+                    gap: "4px",
+                  }}>
+                  <motion.span
+                    className="stat-number"
+                    style={{
+                      fontFamily: themeConfig.typography.fonts.display,
+                      fontSize: "clamp(2.5rem, 5vw, 4rem)",
+                      fontWeight: themeConfig.typography.weights.bold,
+                      color: themeConfig.colors.primary.main,
+                      lineHeight: 1,
+                    }}>
+                    {stat.value.toLocaleString()}
+                  </motion.span>
+                  {stat.suffix && (
+                    <span
+                      style={{
+                        fontFamily: themeConfig.typography.fonts.display,
+                        fontSize: "clamp(1.25rem, 2vw, 2rem)",
+                        fontWeight: themeConfig.typography.weights.bold,
+                        color: themeConfig.colors.secondary.orange,
+                      }}>
+                      {stat.suffix}
+                    </span>
+                  )}
+                </div>
                 <span
                   style={{
-                    color: themeConfig.colors.secondary.orange,
-                    fontSize: themeConfig.typography.sizes.xs,
+                    display: "block",
+                    marginTop: themeConfig.spacing.xs,
+                    color: themeConfig.colors.text.secondary,
+                    fontSize: themeConfig.typography.sizes.base,
                     fontFamily: themeConfig.typography.fonts.body,
-                    fontWeight: themeConfig.typography.weights.bold,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.1em",
                   }}>
-                  Sobre el Proyecto
+                  {stat.label}
                 </span>
-              </div>
-            </motion.div>
+              </motion.div>
+            ))}
+          </div>
+        </Container>
+      </div>
 
-            {/* Title */}
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              style={{
-                color: themeConfig.colors.primary.main,
-                fontSize: "clamp(1.5rem, 3.5vw, 2.25rem)",
-                fontFamily: themeConfig.typography.fonts.display,
-                fontWeight: themeConfig.typography.weights.bold,
-                marginBottom: themeConfig.spacing.lg,
-                lineHeight: themeConfig.typography.lineHeights.tight,
-              }}>
-              {about.sectionTitle}
-            </motion.h2>
+      {/* About Content */}
+      <div
+        style={{
+          backgroundColor: themeConfig.colors.background.light,
+          paddingTop: themeConfig.spacing["2xl"],
+          paddingBottom: themeConfig.spacing["4xl"],
+        }}>
+        <Container>
+          <div
+            className="grid lg:grid-cols-2 gap-16"
+            style={{
+              maxWidth: "1200px",
+              marginLeft: "auto",
+              marginRight: "auto",
+              alignItems: "center",
+            }}>
+            {/* Left - Content */}
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}>
+                <span
+                  style={{
+                    display: "inline-block",
+                    color: themeConfig.colors.secondary.orange,
+                    fontSize: themeConfig.typography.sizes.sm,
+                    fontWeight: themeConfig.typography.weights.bold,
+                    letterSpacing: "2px",
+                    textTransform: "uppercase",
+                    marginBottom: themeConfig.spacing.sm,
+                  }}>
+                  {about.badge}
+                </span>
+              </motion.div>
 
-            {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              style={{
-                color: themeConfig.colors.text.primary,
-                fontSize: themeConfig.typography.sizes.lg,
-                fontFamily: themeConfig.typography.fonts.body,
-                lineHeight: themeConfig.typography.lineHeights.relaxed,
-                marginBottom: themeConfig.spacing["2xl"],
-                opacity: 0.9,
-              }}>
-              {about.intro}
-            </motion.p>
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                style={{
+                  color: themeConfig.colors.primary.main,
+                  fontSize: "clamp(2rem, 4vw, 3rem)",
+                  fontFamily: themeConfig.typography.fonts.display,
+                  fontWeight: themeConfig.typography.weights.bold,
+                  marginBottom: themeConfig.spacing.lg,
+                  lineHeight: themeConfig.typography.lineHeights.tight,
+                }}>
+                {about.sectionTitle}
+              </motion.h2>
 
-            {/* Feature Cards */}
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: themeConfig.spacing.md,
-              }}>
-              {about.features.map((feature, index) => {
-                const Icon = iconMap[index] || CheckCircle2;
-                return (
-                  <motion.div
-                    key={index}
-                    ref={(el) => {
-                      featuresRef.current[index] = el;
-                    }}
-                    whileHover={{ x: 8, scale: 1.02 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                    className="glass-light"
-                    style={{
-                      padding: themeConfig.spacing.lg,
-                      borderRadius: themeConfig.borderRadius.lg,
-                      cursor: "pointer",
-                    }}>
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: themeConfig.spacing.md,
-                        alignItems: "flex-start",
-                      }}>
-                      {/* Icon */}
-                      <div
-                        style={{
-                          minWidth: "48px",
-                          height: "48px",
-                          borderRadius: themeConfig.borderRadius.md,
-                          background: `${themeConfig.colors.secondary.orange}20`,
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                        }}>
-                        <Icon size={24} color={themeConfig.colors.secondary.orange} strokeWidth={2} />
-                      </div>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                style={{
+                  color: themeConfig.colors.text.secondary,
+                  fontSize: themeConfig.typography.sizes.lg,
+                  fontFamily: themeConfig.typography.fonts.body,
+                  lineHeight: themeConfig.typography.lineHeights.relaxed,
+                  marginBottom: themeConfig.spacing.lg,
+                }}>
+                {about.intro}
+              </motion.p>
 
-                      {/* Content */}
-                      <div style={{ flex: 1 }}>
-                        <h4
-                          style={{
-                            color: themeConfig.colors.primary.main,
-                            fontSize: themeConfig.typography.sizes.lg,
-                            fontFamily: themeConfig.typography.fonts.display,
-                            fontWeight: themeConfig.typography.weights.bold,
-                            marginBottom: themeConfig.spacing.xs,
-                          }}>
-                          {feature.title}
-                        </h4>
-                        <p
-                          style={{
-                            color: themeConfig.colors.text.primary,
-                            fontSize: themeConfig.typography.sizes.base,
-                            fontFamily: themeConfig.typography.fonts.body,
-                            lineHeight: themeConfig.typography.lineHeights.relaxed,
-                            opacity: 0.8,
-                          }}>
-                          {feature.description}
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                style={{
+                  color: themeConfig.colors.text.secondary,
+                  fontSize: themeConfig.typography.sizes.lg,
+                  fontFamily: themeConfig.typography.fonts.body,
+                  lineHeight: themeConfig.typography.lineHeights.relaxed,
+                }}>
+                {about.description}
+              </motion.p>
             </div>
 
-            {/* Stats Row */}
+            {/* Right - Image with decorative element */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: 40 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.6 }}
+              transition={{ duration: 0.8 }}
               style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: themeConfig.spacing.md,
-                marginTop: themeConfig.spacing.xl,
-                padding: themeConfig.spacing.lg,
-                background: `${themeConfig.colors.primary.main}08`,
-                borderRadius: themeConfig.borderRadius.lg,
-                border: `1px solid ${themeConfig.colors.border.light}`,
+                position: "relative",
               }}>
-              <div>
+              <div
+                style={{
+                  position: "relative",
+                  borderRadius: themeConfig.borderRadius.md,
+                  overflow: "hidden",
+                }}>
+                {/* Decorative border */}
                 <div
                   style={{
-                    color: themeConfig.colors.secondary.orange,
-                    fontSize: themeConfig.typography.sizes["3xl"],
-                    fontFamily: themeConfig.typography.fonts.display,
-                    fontWeight: themeConfig.typography.weights.bold,
-                    lineHeight: 1,
-                  }}>
-                  100%
-                </div>
-                <div
+                    position: "absolute",
+                    top: "-20px",
+                    right: "-20px",
+                    width: "100%",
+                    height: "100%",
+                    border: `2px solid ${themeConfig.colors.secondary.orange}`,
+                    borderRadius: themeConfig.borderRadius.md,
+                    zIndex: -1,
+                  }}
+                />
+
+                <motion.img
+                  whileHover={{ scale: 1.03 }}
+                  transition={{ duration: 0.6 }}
+                  src={about.image}
+                  alt="Instalación de paneles solares"
                   style={{
-                    color: themeConfig.colors.text.secondary,
-                    fontSize: themeConfig.typography.sizes.sm,
-                    fontFamily: themeConfig.typography.fonts.body,
-                    marginTop: themeConfig.spacing.xs,
-                  }}>
-                  Integrado al sistema
-                </div>
-              </div>
-              <div>
-                <div
-                  style={{
-                    color: themeConfig.colors.secondary.orange,
-                    fontSize: themeConfig.typography.sizes["3xl"],
-                    fontFamily: themeConfig.typography.fonts.display,
-                    fontWeight: themeConfig.typography.weights.bold,
-                    lineHeight: 1,
-                  }}>
-                  Etapa 1
-                </div>
-                <div
-                  style={{
-                    color: themeConfig.colors.text.secondary,
-                    fontSize: themeConfig.typography.sizes.sm,
-                    fontFamily: themeConfig.typography.fonts.body,
-                    marginTop: themeConfig.spacing.xs,
-                  }}>
-                  En comercialización
-                </div>
+                    width: "100%",
+                    height: "auto",
+                    borderRadius: themeConfig.borderRadius.md,
+                    display: "block",
+                  }}
+                />
               </div>
             </motion.div>
           </div>
+        </Container>
+      </div>
 
-          {/* Right Column - Energy Visualization */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="hidden lg:flex"
+      {/* Mission & Vision Section */}
+      <div
+        style={{
+          backgroundColor: themeConfig.colors.primary.main,
+          paddingTop: themeConfig.spacing["3xl"],
+          paddingBottom: themeConfig.spacing["3xl"],
+        }}>
+        <Container>
+          <div
+            className="grid md:grid-cols-2 gap-12"
             style={{
-              position: "relative",
-              height: "100%",
-              minHeight: "500px",
-              flexDirection: "column",
-              gap: themeConfig.spacing.lg,
+              maxWidth: "1200px",
+              marginLeft: "auto",
+              marginRight: "auto",
             }}>
-            {/* Main visual card */}
-            <div
-              className="glass-light"
+            {/* Vision */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              whileHover={{ y: -5 }}
               style={{
-                flex: 1,
-                borderRadius: themeConfig.borderRadius.xl,
                 padding: themeConfig.spacing.xl,
-                display: "flex",
-                flexDirection: "column",
-                gap: themeConfig.spacing.lg,
+                backgroundColor: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: themeConfig.borderRadius.md,
+                transition: "all 0.4s ease",
               }}>
-              {/* Header */}
-              <div>
-                <div
-                  style={{
-                    color: themeConfig.colors.secondary.orange,
-                    fontSize: themeConfig.typography.sizes["3xl"],
-                    fontFamily: themeConfig.typography.fonts.display,
-                    fontWeight: themeConfig.typography.weights.bold,
-                    marginBottom: themeConfig.spacing.xs,
-                  }}>
-                  PFZ
-                </div>
-                <div
-                  style={{
-                    color: themeConfig.colors.text.secondary,
-                    fontSize: themeConfig.typography.sizes.sm,
-                    fontFamily: themeConfig.typography.fonts.body,
-                  }}>
-                  Parque Fotovoltaico Zárate
-                </div>
-              </div>
-
-              {/* Energy Metrics */}
               <div
                 style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: themeConfig.spacing.md,
-                  flex: 1,
-                  justifyContent: "center",
-                }}>
-                {[
-                  { label: "Capacidad Instalada", value: "2.8", unit: "MW" },
-                  { label: "Energía Anual", value: "4.2", unit: "GWh" },
-                  { label: "CO₂ Evitado", value: "2,100", unit: "Tn/año" },
-                ].map((metric, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.1 }}
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      padding: themeConfig.spacing.md,
-                      borderRadius: themeConfig.borderRadius.md,
-                      background: `${themeConfig.colors.secondary.orange}05`,
-                      border: `1px solid ${themeConfig.colors.border.light}`,
-                    }}>
-                    <span
-                      style={{
-                        color: themeConfig.colors.text.primary,
-                        fontSize: themeConfig.typography.sizes.sm,
-                        fontFamily: themeConfig.typography.fonts.body,
-                        fontWeight: themeConfig.typography.weights.medium,
-                      }}>
-                      {metric.label}
-                    </span>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "baseline",
-                        gap: "4px",
-                      }}>
-                      <span
-                        style={{
-                          color: themeConfig.colors.secondary.orange,
-                          fontSize: themeConfig.typography.sizes["2xl"],
-                          fontFamily: themeConfig.typography.fonts.display,
-                          fontWeight: themeConfig.typography.weights.bold,
-                        }}>
-                        {metric.value}
-                      </span>
-                      <span
-                        style={{
-                          color: themeConfig.colors.text.secondary,
-                          fontSize: themeConfig.typography.sizes.xs,
-                          fontFamily: themeConfig.typography.fonts.body,
-                        }}>
-                        {metric.unit}
-                      </span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-
-              {/* Visual bar chart */}
-              <div
-                style={{
-                  display: "flex",
-                  gap: themeConfig.spacing.xs,
-                  alignItems: "flex-end",
+                  width: "60px",
                   height: "60px",
+                  marginBottom: themeConfig.spacing.lg,
                 }}>
-                {[65, 85, 75, 95, 80, 90, 88, 92, 78, 85, 91, 87].map((height, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ height: 0 }}
-                    whileInView={{ height: `${height}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: idx * 0.05 }}
-                    style={{
-                      flex: 1,
-                      background: `linear-gradient(to top, ${themeConfig.colors.secondary.green}, ${themeConfig.colors.secondary.orange})`,
-                      borderRadius: "4px 4px 0 0",
-                      opacity: 0.9,
-                    }}
-                  />
-                ))}
+                <Target size={60} color={themeConfig.colors.secondary.orange} strokeWidth={1.5} />
               </div>
-            </div>
-          </motion.div>
-        </div>
-      </Container>
+
+              <h3
+                style={{
+                  color: themeConfig.colors.text.light,
+                  fontSize: themeConfig.typography.sizes["2xl"],
+                  fontFamily: themeConfig.typography.fonts.display,
+                  fontWeight: themeConfig.typography.weights.bold,
+                  marginBottom: themeConfig.spacing.md,
+                }}>
+                {about.missionVision.vision.title}
+              </h3>
+
+              <p
+                style={{
+                  color: "rgba(255, 255, 255, 0.7)",
+                  fontSize: themeConfig.typography.sizes.base,
+                  fontFamily: themeConfig.typography.fonts.body,
+                  lineHeight: themeConfig.typography.lineHeights.relaxed,
+                }}>
+                {about.missionVision.vision.description}
+              </p>
+            </motion.div>
+
+            {/* Mission */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              whileHover={{ y: -5 }}
+              style={{
+                padding: themeConfig.spacing.xl,
+                backgroundColor: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
+                borderRadius: themeConfig.borderRadius.md,
+                transition: "all 0.4s ease",
+              }}>
+              <div
+                style={{
+                  width: "60px",
+                  height: "60px",
+                  marginBottom: themeConfig.spacing.lg,
+                }}>
+                <Layers size={60} color={themeConfig.colors.secondary.orange} strokeWidth={1.5} />
+              </div>
+
+              <h3
+                style={{
+                  color: themeConfig.colors.text.light,
+                  fontSize: themeConfig.typography.sizes["2xl"],
+                  fontFamily: themeConfig.typography.fonts.display,
+                  fontWeight: themeConfig.typography.weights.bold,
+                  marginBottom: themeConfig.spacing.md,
+                }}>
+                {about.missionVision.mission.title}
+              </h3>
+
+              <p
+                style={{
+                  color: "rgba(255, 255, 255, 0.7)",
+                  fontSize: themeConfig.typography.sizes.base,
+                  fontFamily: themeConfig.typography.fonts.body,
+                  lineHeight: themeConfig.typography.lineHeights.relaxed,
+                }}>
+                {about.missionVision.mission.description}
+              </p>
+            </motion.div>
+          </div>
+        </Container>
+      </div>
     </section>
   );
 };
