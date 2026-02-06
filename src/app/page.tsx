@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HeroScrolling } from "@/components/sections/HeroScrolling";
+import { Hero } from "@/components/sections/Hero";
 import { StatementSection } from "@/components/sections/Statement";
 import { AboutSection } from "@/components/sections/About";
 import { ValuesSection } from "@/components/sections/Values";
@@ -12,15 +12,16 @@ import { Navbar } from "@/components/layout";
 
 export default function Home() {
   const [showNavbar, setShowNavbar] = useState(false);
+  const [heroComplete, setHeroComplete] = useState(false);
 
   return (
     <>
-      <Navbar isVisible={showNavbar} />
+      <Navbar isVisible={showNavbar} heroComplete={heroComplete} />
 
       <main>
-        <HeroScrolling onNavbarVisibilityChange={setShowNavbar} />
+        <Hero onNavbarVisibilityChange={setShowNavbar} onHeroScrollComplete={setHeroComplete} />
         <StatementSection />
-        <AboutSection />
+        {/* <AboutSection /> */}
         <ValuesSection />
         <CtaSection />
         <ContactSection />

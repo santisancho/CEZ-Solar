@@ -23,42 +23,28 @@ export const siteContent = {
     brand: "CEZ SOLAR",
     tagline: "Central Energética Zárate",
     duration: 2500,
+    loadingText: "Cargando energía...",
+    completeText: "Energía que transforma",
   },
 
   hero: {
-    eyebrow: "Cooperativa Eléctrica de Zárate",
-    title: "Energía limpia para el futuro",
-    subtitle:
-      "Generación de energía renovable integrada al sistema energético, fortaleciendo el desarrollo productivo y social del territorio.",
-    backgroundVideo: "/videos/Drone_Solar_Panel_Sunset.mp4",
-    backgroundImage: "/images/hero-bg.jpg",
-    cta: {
-      primary: { text: "Conocer el Proyecto", href: "#proyecto" },
-      secondary: { text: "Contactanos", href: "#contacto" },
-    },
-    scrollIndicator: {
-      text: "Scroll",
-    },
-  },
-
-  heroScrolling: {
-    sections: [
+    backgroundVideo: "/videos/Solar_Farm_Video.mp4",
+    scrollIndicator: { text: "Scroll" },
+    slides: [
       {
         id: "intro",
-        videoSrc: "/videos/Solar_Farm_Video.mp4",
-        eyebrow: "Cooperativa Eléctrica de Zárate • Desde 1935",
         title: "Energía es\nconocimiento.\nConocimiento\nes poder.",
         description: "Una decisión estratégica para quienes planifican a largo plazo.",
       },
       {
         id: "power",
-        videoSrc: "/videos/Solar_Farm_Video.mp4",
-        eyebrow: "Propuesta de valor",
         title: "Infraestructura\nenergética para\nel desarrollo local",
         description:
           "Generación solar integrada al sistema eléctrico, diseñada para fortalecer la competitividad del territorio.",
-        ctaText: "Conocer el proyecto",
-        ctaLink: "#proyecto",
+        cta: {
+          primary: { text: "Conocer el proyecto", href: "#proyecto" },
+          secondary: { text: "Contactar", href: "#contacto" },
+        },
       },
     ],
   },

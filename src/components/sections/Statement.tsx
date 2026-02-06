@@ -41,25 +41,23 @@ export const StatementSection = () => {
       ref={ref}
       className="relative py-20 md:py-32 lg:py-40"
       style={{ backgroundColor: themeConfig.colors.background.light }}>
-      <div className="container mx-auto px-6 md:px-12 lg:px-20">
+      <div className="w-full px-6 md:px-10 lg:px-16 xl:px-20">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-5xl mx-auto">
+          className="max-w-[1400px] mx-auto">
           <p
-            className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-relaxed md:leading-relaxed lg:leading-relaxed font-light italic"
+            className="text-xl md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-[1.6] md:leading-[1.5] lg:leading-[1.5] font-light"
             style={{
-              color: themeConfig.colors.text.primary,
+              color: themeConfig.colors.text.secondary,
               fontFamily: themeConfig.typography.fonts.body,
             }}>
-            Creemos que la energía limpia
             <SunIcon />
-            no es solo una meta — es una responsabilidad. Como cooperativa con 90 años de historia, estamos
-            comprometidos con el desarrollo de infraestructura solar para construir un futuro sostenible. Ya sea para
-            fortalecer tu empresa o liderar el cambio hacia un
-            <LeafIcon />
-            territorio más verde, tu visión merece destacar.
+            Creemos que la energía limpia no es solo una meta — es una responsabilidad. Como cooperativa con 90 años de
+            historia, estamos comprometidos con el desarrollo de infraestructura solar para construir un futuro
+            sostenible. Ya sea para fortalecer tu empresa o liderar el cambio hacia un territorio más verde, tu visión
+            merece destacar. <LeafIcon />
           </p>
         </motion.div>
 
@@ -68,7 +66,7 @@ export const StatementSection = () => {
           initial={{ scaleX: 0 }}
           animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
-          className="mt-16 md:mt-24 max-w-4xl mx-auto h-px origin-left"
+          className="mt-16 md:mt-24 max-w-[1200px] mx-auto h-px origin-left"
           style={{ backgroundColor: themeConfig.colors.border.medium }}
         />
       </div>
