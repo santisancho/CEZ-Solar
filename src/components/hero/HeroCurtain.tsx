@@ -163,17 +163,15 @@ export const HeroCurtain = forwardRef<HTMLDivElement, HeroCurtainProps>(
                             return (
                               <motion.div
                                 key={index}
-                                animate={{
-                                  opacity: isFilled ? 1 : 0.2,
-                                  background: isFilled
-                                    ? `linear-gradient(180deg, ${colors.secondary.orange} 0%, #b45309 100%)`
-                                    : "rgba(255, 255, 255, 0.1)",
-                                }}
+                                animate={{ opacity: isFilled ? 1 : 0.2 }}
                                 transition={{ duration: 0.15 }}
                                 style={{
                                   width: "16px",
                                   height: "24px",
                                   borderRadius: "2px",
+                                  background: isFilled
+                                    ? `linear-gradient(180deg, ${colors.secondary.orange} 0%, #b45309 100%)`
+                                    : "rgba(255, 255, 255, 0.1)",
                                   boxShadow: isFilled
                                     ? `0 0 8px ${colors.secondary.orange}60, inset 0 1px 0 rgba(255,255,255,0.3)`
                                     : "inset 0 1px 0 rgba(255,255,255,0.05)",
