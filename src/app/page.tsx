@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Hero } from "@/components/sections/Hero";
 import { StatementSection } from "@/components/sections/Statement";
 import { AboutSection } from "@/components/sections/About";
+import { MisionVisionSection } from "@/components/sections/MisionVision";
 import { ValuesSection } from "@/components/sections/Values";
 import { CtaSection } from "@/components/sections/Cta";
 import { ContactSection } from "@/components/sections/Contact";
@@ -21,6 +22,7 @@ export default function Home() {
       <main>
         <Hero onNavbarVisibilityChange={setShowNavbar} onHeroScrollComplete={setHeroComplete} />
         <StatementSection />
+        <MisionVisionSection />
         {/* <AboutSection /> */}
         <ValuesSection />
         <CtaSection />
