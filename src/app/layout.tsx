@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
 import { siteContent } from "@/config";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const dmSansDisplay = DM_Sans({
   subsets: ["latin"],
   variable: "--font-display",
+  weight: ["500", "700"],
   display: "swap",
 });
 
-const inter = Inter({
+const dmSansBody = DM_Sans({
   subsets: ["latin"],
   variable: "--font-body",
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -25,7 +27,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className={`${dmSansDisplay.variable} ${dmSansBody.variable}`}>
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>

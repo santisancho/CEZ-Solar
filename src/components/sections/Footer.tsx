@@ -12,11 +12,7 @@ export const FooterSection = () => {
       e.preventDefault();
       const targetElement = document.querySelector(href);
       if (targetElement) {
-        const offsetTop = targetElement.getBoundingClientRect().top + window.pageYOffset - 80;
-        window.scrollTo({
-          top: offsetTop,
-          behavior: "smooth",
-        });
+        targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
   };
