@@ -118,7 +118,7 @@ export const AboutSection = () => {
                   style={{
                     display: "block",
                     marginTop: themeConfig.spacing.xs,
-                    color: themeConfig.colors.text.secondary,
+                    color: themeConfig.colors.text.primary,
                     fontSize: themeConfig.typography.sizes.base,
                     fontFamily: themeConfig.typography.fonts.body,
                   }}>
@@ -189,7 +189,7 @@ export const AboutSection = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
                 style={{
-                  color: themeConfig.colors.text.secondary,
+                  color: themeConfig.colors.text.primary,
                   fontSize: themeConfig.typography.sizes.lg,
                   fontFamily: themeConfig.typography.fonts.body,
                   lineHeight: themeConfig.typography.lineHeights.relaxed,
@@ -204,7 +204,7 @@ export const AboutSection = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.3 }}
                 style={{
-                  color: themeConfig.colors.text.secondary,
+                  color: themeConfig.colors.text.primary,
                   fontSize: themeConfig.typography.sizes.lg,
                   fontFamily: themeConfig.typography.fonts.body,
                   lineHeight: themeConfig.typography.lineHeights.relaxed,

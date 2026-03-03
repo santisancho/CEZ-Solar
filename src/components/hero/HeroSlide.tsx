@@ -46,7 +46,7 @@ export const HeroSlide = forwardRef<HTMLDivElement, HeroSlideProps>(({ slide, in
           <h1
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-[0.95] tracking-tight uppercase"
             style={{
-              color: colors.secondary.green,
+              color: colors.background.light,
               textShadow: `0 2px 10px ${colors.primary.main}60, 0 4px 25px ${colors.primary.main}30`,
               whiteSpace: "pre-line",
             }}>
@@ -58,7 +58,7 @@ export const HeroSlide = forwardRef<HTMLDivElement, HeroSlideProps>(({ slide, in
             <p
               className="mt-6 md:mt-8 text-base md:text-lg lg:text-xl max-w-xl leading-relaxed"
               style={{
-                color: colors.secondary.green,
+                color: colors.background.light,
                 textShadow: `0 1px 6px ${colors.primary.main}40`,
               }}>
               {slide.description}

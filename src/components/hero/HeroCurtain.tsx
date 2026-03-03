@@ -36,7 +36,7 @@ export const HeroCurtain = forwardRef<HTMLDivElement, HeroCurtainProps>(
           className="relative w-full h-full overflow-hidden"
           style={{
             borderRadius: "24px",
-            backgroundColor: colors.secondary.green,
+            backgroundColor: colors.primary.main,
           }}>
           {/* Gradiente radial sutil con toque de naranja */}
           <div

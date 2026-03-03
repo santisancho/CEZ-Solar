@@ -67,7 +67,7 @@ export const CtaSection = () => {
           left: 0,
           width: "100%",
           height: "100%",
-          background: `linear-gradient(135deg, rgba(15, 42, 68, 0.85), rgba(95, 125, 106, 0.7))`,
+          background: `linear-gradient(135deg, rgba(11, 74, 116, 0.85), rgba(19, 129, 56, 0.7))`,
         }}
       />
 

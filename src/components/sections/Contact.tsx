@@ -125,11 +125,11 @@ export const ContactSection = () => {
 
             <p
               style={{
-                color: themeConfig.colors.text.secondary,
-                fontSize: themeConfig.typography.sizes.lg,
-                fontFamily: themeConfig.typography.fonts.body,
-                lineHeight: themeConfig.typography.lineHeights.relaxed,
-                marginBottom: themeConfig.spacing.xl,
+              color: themeConfig.colors.text.primary,
+                  fontSize: themeConfig.typography.sizes.lg,
+                  fontFamily: themeConfig.typography.fonts.body,
+                  lineHeight: themeConfig.typography.lineHeights.relaxed,
+                  marginBottom: themeConfig.spacing.xl,
               }}>
               {contact.description}
             </p>
@@ -166,7 +166,7 @@ export const ContactSection = () => {
                     </div>
                     <span
                       style={{
-                        color: themeConfig.colors.text.secondary,
+                        color: themeConfig.colors.text.primary,
                         fontSize: themeConfig.typography.sizes.base,
                         fontFamily: themeConfig.typography.fonts.body,
                       }}>

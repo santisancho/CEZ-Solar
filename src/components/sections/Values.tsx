@@ -161,7 +161,7 @@ export const ValuesSection = () => {
               {/* Description */}
               <p
                 style={{
-                  color: themeConfig.colors.text.secondary,
+                  color: themeConfig.colors.text.primary,
                   fontSize: themeConfig.typography.sizes.base,
                   fontFamily: themeConfig.typography.fonts.body,
                   lineHeight: themeConfig.typography.lineHeights.relaxed,

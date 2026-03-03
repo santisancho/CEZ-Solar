@@ -1,27 +1,27 @@
 export const themeConfig = {
   colors: {
     primary: {
-      main: "#0f2a44",
-      rgb: "rgb(15, 42, 68)",
-      contrast: "#f4f6f0",
+      main: "#0B4A74",
+      rgb: "rgb(11, 74, 116)",
+      contrast: "#F4F6F0",
     },
     secondary: {
-      orange: "#d9772b",
-      green: "#5f7d6a",
+      orange: "#F6B43A",
+      green: "#138138",
     },
     background: {
-      light: "#f4f6f0",
-      dark: "#0f2a44",
+      light: "#F4F6F0",
+      dark: "#0B4A74",
     },
     text: {
-      primary: "#0f2a44",
-      secondary: "#5f7d6a",
-      light: "#f4f6f0",
-      accent: "#d9772b",
+      primary: "#0B4A74",
+      secondary: "#3a6080",
+      light: "#F4F6F0",
+      accent: "#F6B43A",
     },
     border: {
-      light: "rgba(15, 42, 68, 0.1)",
-      medium: "rgba(15, 42, 68, 0.2)",
+      light: "rgba(11, 74, 116, 0.1)",
+      medium: "rgba(11, 74, 116, 0.2)",
     },
   },
 
@@ -105,21 +105,21 @@ export const themeConfig = {
   },
 
   gradients: {
-    primary: "linear-gradient(135deg, #0f2a44 0%, #5f7d6a 100%)",
-    radial: "radial-gradient(circle at 50% 50%, rgba(217, 119, 43, 0.2) 0%, transparent 70%)",
+    primary: "linear-gradient(135deg, #0B4A74 0%, #138138 100%)",
+    radial: "radial-gradient(circle at 50% 50%, rgba(246, 180, 58, 0.2) 0%, transparent 70%)",
     mesh: `
-      linear-gradient(135deg, rgba(15, 42, 68, 0.15) 0%, transparent 50%),
-      linear-gradient(225deg, rgba(217, 119, 43, 0.1) 0%, transparent 50%),
-      linear-gradient(315deg, rgba(95, 125, 106, 0.15) 0%, transparent 50%)
+      linear-gradient(135deg, rgba(11, 74, 116, 0.15) 0%, transparent 50%),
+      linear-gradient(225deg, rgba(246, 180, 58, 0.1) 0%, transparent 50%),
+      linear-gradient(315deg, rgba(19, 129, 56, 0.15) 0%, transparent 50%)
     `,
-    text: "linear-gradient(135deg, #0f2a44 0%, #d9772b 100%)",
+    text: "linear-gradient(135deg, #0B4A74 0%, #F6B43A 100%)",
     animated: `linear-gradient(
       90deg,
-      #0f2a44 0%,
-      #d9772b 25%,
-      #5f7d6a 50%,
-      #d9772b 75%,
-      #0f2a44 100%
+      #0B4A74 0%,
+      #F6B43A 25%,
+      #138138 50%,
+      #F6B43A 75%,
+      #0B4A74 100%
     )`,
   },
 

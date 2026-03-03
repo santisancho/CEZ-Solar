@@ -50,7 +50,7 @@ export const StatementSection = () => {
           <p
             className="text-xl md:text-2xl lg:text-3xl xl:text-4xl 2xl:text-5xl leading-[1.6] md:leading-[1.5] lg:leading-[1.5] font-light"
             style={{
-              color: themeConfig.colors.text.secondary,
+              color: themeConfig.colors.text.primary,
               fontFamily: themeConfig.typography.fonts.body,
             }}>
             <SunIcon />

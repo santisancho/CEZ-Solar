@@ -11,14 +11,14 @@ const config: Config = {
   	extend: {
   		colors: {
   			primary: {
-  				main: '#0f2a44',
-  				contrast: '#f4f6f0',
+  				main: '#0B4A74',
+  				contrast: '#F4F6F0',
   				DEFAULT: 'hsl(var(--primary))',
   				foreground: 'hsl(var(--primary-foreground))'
   			},
   			secondary: {
-  				orange: '#d9772b',
-  				green: '#5f7d6a',
+  				orange: '#F6B43A',
+  				green: '#138138',
   				DEFAULT: 'hsl(var(--secondary))',
   				foreground: 'hsl(var(--secondary-foreground))'
   			},
@@ -57,12 +57,17 @@ const config: Config = {
   		},
   		fontFamily: {
   			display: [
-  				'var(--font-glock)',
+  				'var(--font-display)',
   				'system-ui',
   				'sans-serif'
   			],
   			body: [
-  				'var(--font-object)',
+  				'var(--font-body)',
+  				'system-ui',
+  				'sans-serif'
+  			],
+  			sans: [
+  				'var(--font-body)',
   				'system-ui',
   				'sans-serif'
   			]

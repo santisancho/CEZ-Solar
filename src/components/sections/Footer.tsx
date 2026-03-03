@@ -89,7 +89,7 @@ export const FooterSection = () => {
                     fontWeight: themeConfig.typography.weights.bold,
                     color: themeConfig.colors.text.light,
                   }}>
-                  PFZ
+                  CEZ
                 </span>
                 <span
                   style={{
