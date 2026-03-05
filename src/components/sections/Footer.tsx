@@ -3,6 +3,7 @@
 import { siteContent, themeConfig } from "@/config";
 import { Container } from "@/components/ui/Container";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export const FooterSection = () => {
   const { footer } = siteContent;
@@ -72,31 +73,23 @@ export const FooterSection = () => {
                 href="#inicio"
                 onClick={(e) => handleNavClick(e, "#inicio")}
                 style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  gap: "0.5rem",
+                  display: "inline-block",
                   textDecoration: "none",
                   marginBottom: themeConfig.spacing.xs,
                 }}>
-                <span
+                <Image
+                  src="/images/logo-full.jpeg"
+                  alt="CEZ Solar — Parque Fotovoltaico Zárate"
+                  width={180}
+                  height={58}
                   style={{
-                    fontFamily: themeConfig.typography.fonts.display,
-                    fontSize: themeConfig.typography.sizes["2xl"],
-                    fontWeight: themeConfig.typography.weights.bold,
-                    color: themeConfig.colors.text.light,
-                  }}>
-                  PFZ
-                </span>
-                <span
-                  style={{
-                    fontFamily: themeConfig.typography.fonts.display,
-                    fontSize: "0.875rem",
-                    fontWeight: themeConfig.typography.weights.medium,
-                    color: themeConfig.colors.secondary.orange,
-                    letterSpacing: "2px",
-                  }}>
-                  SOLAR
-                </span>
+                    objectFit: "contain",
+                    width: "auto",
+                    height: "52px",
+                    filter: "brightness(0) invert(1)",
+                    display: "block",
+                  }}
+                />
               </a>
               <p
                 style={{
@@ -104,6 +97,7 @@ export const FooterSection = () => {
                   fontSize: themeConfig.typography.sizes.sm,
                   fontFamily: themeConfig.typography.fonts.body,
                   marginBottom: themeConfig.spacing.md,
+                  marginTop: themeConfig.spacing.xs,
                 }}>
                 {footer.about.tagline}
               </p>

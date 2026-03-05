@@ -18,7 +18,7 @@ export const Loader = ({ onComplete }: LoaderProps) => {
     setIsVisible(false);
     setTimeout(() => {
       onComplete?.();
-    }, 800);
+    }, 700);
   }, [onComplete]);
 
   useEffect(() => {
@@ -29,10 +29,8 @@ export const Loader = ({ onComplete }: LoaderProps) => {
 
     const updateProgress = () => {
       currentProgress += increment;
-
       if (currentProgress < 100) {
-        const displayProgress = Math.min(Math.floor(currentProgress + Math.random() * 2), 100);
-        setProgress(displayProgress);
+        setProgress(Math.min(Math.floor(currentProgress + Math.random() * 2), 100));
         setTimeout(updateProgress, interval);
       } else {
         setProgress(100);
@@ -49,83 +47,122 @@ export const Loader = ({ onComplete }: LoaderProps) => {
       {isVisible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, scale: 1.02 }}
-          transition={{ duration: 0.9, ease: "easeInOut" }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
           style={{
             position: "fixed",
-            top: 0,
-            left: 0,
-            width: "100%",
-            height: "100%",
-            backgroundColor: themeConfig.colors.background.light,
+            inset: 0,
+            backgroundColor: themeConfig.colors.primary.main,
             zIndex: 9999,
             display: "flex",
-            flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
+            overflow: "hidden",
           }}
         >
-          {/* Fondo sutil */}
+          {/* Radial glow fondo */}
           <div
             style={{
               position: "absolute",
               inset: 0,
-              background: `radial-gradient(ellipse at 50% 40%, rgba(11,74,116,0.06) 0%, transparent 70%)`,
+              background: `
+                radial-gradient(ellipse 60% 50% at 50% 50%,
+                  rgba(19, 129, 56, 0.18) 0%,
+                  transparent 70%)
+              `,
               pointerEvents: "none",
             }}
           />
 
+          {/* Líneas decorativas tenues */}
           <div
             style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage: `
+                linear-gradient(rgba(244,246,240,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(244,246,240,0.03) 1px, transparent 1px)
+              `,
+              backgroundSize: "60px 60px",
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Contenido central */}
+          <div
+            style={{
+              position: "relative",
+              zIndex: 1,
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: "2.5rem",
-              zIndex: 1,
+              gap: "3rem",
             }}
           >
-            {/* Logo completo */}
+            {/* Logo */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              style={{
+                background: "rgba(244,246,240,0.07)",
+                backdropFilter: "blur(8px)",
+                borderRadius: "16px",
+                padding: "1.5rem 2.5rem",
+                border: "1px solid rgba(244,246,240,0.1)",
+              }}
             >
               <Image
                 src="/images/logo-full.jpeg"
                 alt="CEZ Solar — Parque Fotovoltaico Zárate"
-                width={320}
-                height={100}
+                width={280}
+                height={90}
                 style={{
                   objectFit: "contain",
                   width: "auto",
-                  height: "72px",
+                  height: "64px",
+                  display: "block",
+                  filter: "brightness(0) invert(1)",
                 }}
                 priority
               />
             </motion.div>
 
-            {/* Barra de progreso + contador */}
+            {/* Barra de carga + porcentaje */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.4, duration: 0.5 }}
+              transition={{ delay: 0.5, duration: 0.5 }}
               style={{
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: "0.75rem",
-                width: "240px",
+                gap: "1rem",
+                width: "260px",
               }}
             >
+              {/* Label */}
+              <span
+                style={{
+                  fontSize: "0.6rem",
+                  letterSpacing: "0.25em",
+                  textTransform: "uppercase",
+                  color: "rgba(244, 246, 240, 0.35)",
+                  fontFamily: themeConfig.typography.fonts.body,
+                }}
+              >
+                Cargando energía
+              </span>
+
               {/* Track */}
               <div
                 style={{
                   width: "100%",
                   height: "1px",
-                  backgroundColor: `rgba(11, 74, 116, 0.12)`,
-                  borderRadius: "1px",
-                  overflow: "hidden",
+                  backgroundColor: "rgba(244, 246, 240, 0.12)",
+                  borderRadius: "2px",
                   position: "relative",
+                  overflow: "visible",
                 }}
               >
                 {/* Fill */}
@@ -135,66 +172,45 @@ export const Loader = ({ onComplete }: LoaderProps) => {
                     top: 0,
                     left: 0,
                     height: "100%",
-                    background: `linear-gradient(90deg, ${themeConfig.colors.secondary.green} 0%, ${themeConfig.colors.secondary.orange} 100%)`,
-                    borderRadius: "1px",
+                    background: `linear-gradient(90deg, ${themeConfig.colors.secondary.green}, ${themeConfig.colors.secondary.orange})`,
+                    borderRadius: "2px",
                   }}
                   initial={{ width: "0%" }}
                   animate={{ width: `${progress}%` }}
-                  transition={{ duration: 0.12, ease: "linear" }}
+                  transition={{ duration: 0.1, ease: "linear" }}
                 />
-                {/* Glow dot al final de la barra */}
+
+                {/* Punto luminoso en el extremo */}
                 <motion.div
+                  animate={{ left: `${progress}%` }}
+                  transition={{ duration: 0.1, ease: "linear" }}
                   style={{
                     position: "absolute",
                     top: "50%",
-                    transform: "translateY(-50%)",
-                    width: "4px",
-                    height: "4px",
+                    transform: "translate(-50%, -50%)",
+                    width: "5px",
+                    height: "5px",
                     borderRadius: "50%",
                     backgroundColor: themeConfig.colors.secondary.orange,
-                    boxShadow: `0 0 6px 2px ${themeConfig.colors.secondary.orange}`,
-                    left: `${progress}%`,
-                    marginLeft: "-2px",
+                    boxShadow: `0 0 8px 3px rgba(246, 180, 58, 0.6)`,
+                    opacity: progress > 1 ? 1 : 0,
                   }}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: progress > 2 ? 1 : 0 }}
-                  transition={{ duration: 0.1 }}
                 />
               </div>
 
-              {/* Contador */}
-              <div
+              {/* Porcentaje */}
+              <motion.span
                 style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  width: "100%",
-                  alignItems: "center",
+                  fontSize: "0.75rem",
+                  color: "rgba(244, 246, 240, 0.5)",
+                  fontFamily: themeConfig.typography.fonts.display,
+                  fontWeight: themeConfig.typography.weights.medium,
+                  letterSpacing: "0.1em",
+                  fontVariantNumeric: "tabular-nums",
                 }}
               >
-                <span
-                  style={{
-                    fontSize: "0.65rem",
-                    letterSpacing: "0.15em",
-                    textTransform: "uppercase",
-                    color: `rgba(11, 74, 116, 0.4)`,
-                    fontFamily: themeConfig.typography.fonts.body,
-                  }}
-                >
-                  Cargando
-                </span>
-                <span
-                  style={{
-                    fontSize: "0.75rem",
-                    color: themeConfig.colors.primary.main,
-                    fontFamily: themeConfig.typography.fonts.display,
-                    fontWeight: themeConfig.typography.weights.medium,
-                    letterSpacing: "0.05em",
-                    opacity: 0.7,
-                  }}
-                >
-                  {progress}%
-                </span>
-              </div>
+                {progress}%
+              </motion.span>
             </motion.div>
           </div>
         </motion.div>

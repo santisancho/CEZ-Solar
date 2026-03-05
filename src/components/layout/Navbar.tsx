@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { siteContent, themeConfig } from "@/config";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 interface NavbarProps {
   isVisible?: boolean;
@@ -134,36 +135,30 @@ export const Navbar = ({ isVisible = true, heroComplete = false }: NavbarProps) 
               </ul>
             </div>
 
-            {/* Centro: Logo */}
+            {/* Centro: Logo imagen */}
             <a
               href="#inicio"
               onClick={(e) => handleNavClick(e, "#inicio")}
               style={{
                 display: "flex",
-                alignItems: "baseline",
+                alignItems: "center",
                 justifyContent: "center",
-                gap: "0.4rem",
                 textDecoration: "none",
               }}>
-              <span
+              <Image
+                src="/images/logo-full.jpeg"
+                alt="CEZ Solar — Parque Fotovoltaico Zárate"
+                width={160}
+                height={52}
                 style={{
-                  fontFamily: typography.fonts.display,
-                  fontSize: "1.5rem",
-                  fontWeight: typography.weights.bold,
-                  color: colors.text.light,
-                }}>
-                {navigation.logo.text}
-              </span>
-              <span
-                style={{
-                  fontFamily: typography.fonts.display,
-                  fontSize: "0.75rem",
-                  fontWeight: typography.weights.medium,
-                  color: colors.secondary.orange,
-                  letterSpacing: "2px",
-                }}>
-                {navigation.logo.solar}
-              </span>
+                  objectFit: "contain",
+                  width: "auto",
+                  height: isCompact ? "36px" : "44px",
+                  transition: "height 0.4s ease",
+                  filter: "brightness(0) invert(1)",
+                }}
+                priority
+              />
             </a>
 
             {/* Derecha: CTA (desktop) / Hamburger (mobile) */}
