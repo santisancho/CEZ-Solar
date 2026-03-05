@@ -76,6 +76,9 @@ export const FooterSection = () => {
                   display: "inline-block",
                   textDecoration: "none",
                   marginBottom: themeConfig.spacing.xs,
+                  background: "rgba(255,255,255,0.9)",
+                  borderRadius: "8px",
+                  padding: "6px 14px",
                 }}>
                 <Image
                   src="/images/logo-full.jpeg"
@@ -85,8 +88,7 @@ export const FooterSection = () => {
                   style={{
                     objectFit: "contain",
                     width: "auto",
-                    height: "52px",
-                    filter: "brightness(0) invert(1)",
+                    height: "46px",
                     display: "block",
                   }}
                 />

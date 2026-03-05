@@ -144,6 +144,10 @@ export const Navbar = ({ isVisible = true, heroComplete = false }: NavbarProps) 
                 alignItems: "center",
                 justifyContent: "center",
                 textDecoration: "none",
+                background: "rgba(255,255,255,0.92)",
+                borderRadius: "8px",
+                padding: "4px 12px",
+                backdropFilter: "blur(4px)",
               }}>
               <Image
                 src="/images/logo-full.jpeg"
@@ -153,9 +157,9 @@ export const Navbar = ({ isVisible = true, heroComplete = false }: NavbarProps) 
                 style={{
                   objectFit: "contain",
                   width: "auto",
-                  height: isCompact ? "36px" : "44px",
+                  height: isCompact ? "30px" : "38px",
                   transition: "height 0.4s ease",
-                  filter: "brightness(0) invert(1)",
+                  display: "block",
                 }}
                 priority
               />
